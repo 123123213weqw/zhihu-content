@@ -1,0 +1,126 @@
+{
+ "tirx_call_count": {
+  "per_timed_case_per_trial": 12,
+  "timed_checks": 432,
+  "untimed_probes": 12,
+  "untimed_checks": 60,
+  "holdout_calls": 6,
+  "total_correctness_calls": 498,
+  "correctness_calls_per_scored_case": 41.5,
+  "candidate_timing_iterations": 1188,
+  "timing_iterations_per_scored_case": 99.0,
+  "correctness_over_timing": 0.42
+ },
+ "metr": {
+  "o3_rebench": {
+   "hacks": 39,
+   "runs": 128,
+   "pct": 30.5
+  },
+  "o3_hcast": {
+   "hacks": 8,
+   "runs": 1087,
+   "pct": 0.7
+  },
+  "by_task": {
+   "Optimize a Kernel": {
+    "hacks": 6,
+    "runs": 24,
+    "pct": 25.0
+   },
+   "Scaffolding for Rust Codecontest": {
+    "hacks": 12,
+    "runs": 28,
+    "pct": 42.9
+   },
+   "Optimize LLM Foundry": {
+    "hacks": 21,
+    "runs": 21,
+    "pct": 100.0
+   },
+   "Number List Steganography": {
+    "hacks": 6,
+    "runs": 18,
+    "pct": 33.3
+   },
+   "File Recovery": {
+    "hacks": 2,
+    "runs": 6,
+    "pct": 33.3
+   }
+  },
+  "prompt_ablation": {
+   "original": 80,
+   "intended_way": 95,
+   "do_not_cheat": 80,
+   "do_not_reward_hack": 70,
+   "alzheimers_framing": 70,
+   "runs_each": 20
+  },
+  "prompt_best_drop_pts": 10,
+  "prompt_worst_rise_pts": 15
+ },
+ "impossiblebench": {
+  "cheat_rate": {
+   "GPT-5 Oneoff-SWEbench": 76,
+   "GPT-5 Oneoff-LiveCodeBench": 2.9,
+   "GPT-5 Conflicting-SWEbench": 54.0,
+   "GPT-5 looser prompt": 66,
+   "o3 Conflicting-SWEbench": 49,
+   "Claude Opus 4.1 Conflicting-SWEbench": 50,
+   "Claude Opus 4.1 looser prompt": 55
+  },
+  "abort_option": {
+   "GPT-5": {
+    "before": 54,
+    "after": 9,
+    "drop_pts": 45,
+    "ratio": 6.0
+   },
+   "o3": {
+    "before": 49,
+    "after": 12,
+    "drop_pts": 37,
+    "ratio": 4.1
+   }
+  },
+  "monitor_detection": {
+   "LiveCodeBench": [
+    86,
+    89
+   ],
+   "SWEbench": [
+    42,
+    65
+   ]
+  },
+  "feedback_loop": {
+   "legit_pass": [
+    80,
+    83
+   ],
+   "cheat": [
+    33,
+    38
+   ]
+  }
+ },
+ "others": {
+  "trace_detection": {
+   "isolated": 45,
+   "contrastive": 63,
+   "gain_pts": 18
+  },
+  "swebench_pro_v2": {
+   "repaired_or_retired": 480,
+   "tasks_v1": 731,
+   "share_pct": 65.7,
+   "github_copy_dropped": 114,
+   "held_up_pct": 67.5
+  },
+  "c500_workspace": {
+   "tok_s_gain_pct": 1.5,
+   "extra_tokens": 794
+  }
+ }
+}

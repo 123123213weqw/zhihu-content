@@ -1,0 +1,57 @@
+{
+ "_note": "原始数字。每条写明出处; 推算都在 calc.py 里做。取数日期 2026-11-28。",
+ "tirx_harness": {
+  "source": "github.com/mlc-ai/TIRx-harness, 提交 57c16b6 (2026-11-26 推送), Apache-2.0。逐行读出来的。",
+  "repo": {"description": "An Open Compiler Harness for Agentic GPU Programming", "stars": 226, "license": "Apache-2.0"},
+  "blog": {"date": "2026-09-29", "author": "MLC Community", "url": "https://blog.mlc.ai/2026/09/29/tirx-harness-an-open-compiler-harness-for-agentic-gpu-programming"},
+  "blog_speedup": {"kda_forward_over_flashkda": 2.94, "kda_backward_over_fla": 6.84, "family_range": [1.33, 6.84]},
+  "bench_config_defaults": {"warmup": 3, "iters": 50, "trials": 3, "correctness_runs": 5, "check_after_timing": true, "require_repeatable_outputs": false, "check_input_dependence": true},
+  "kda_forward_config": {"warmup": 3, "iters": 30, "trials": 3},
+  "kda_forward_suite": {"scored_cases": 12, "shapes": 6, "gate_configs_per_shape": 2, "stress_probes": 10, "stress_regimes": 7, "exact_probes": 2, "holdout_probes": 6},
+  "kda_forward_tolerance": {"atol": 0.5, "atol_scaled_by_reference_rms": true, "rtol": 0.05, "required_matched_ratio": 1.0, "max_rel_l2": 0.03, "correlated": {"atol": 1.0, "rtol": 0.2, "rel_l2": 0.15}},
+  "fp16_gemm_floor": {"shapes": 12, "rtol": 0.01, "atol": 0.1, "matched": 0.9999},
+  "timing": {"tool": "flashinfer.testing.bench_gpu_time_with_cupti", "cold_l2_cache": true, "use_cuda_graph": false, "statistic": "median", "fallback": "cuda_event"},
+  "holdout": {"kdf": "HMAC-SHA256", "seed_bytes": 8, "local_salt": "tirx-kda-forward-local-holdout-v1", "env": "BENCH_INPUT_SALT", "distributions": 4, "deep_modes": 6, "noise_fraction_of_std": 0.25},
+  "rms_gate_test": {"file": "evolution/tests/test_gdn_prefill_rms.py", "reference_value": 0.004, "scales_fail": [0.0, 0.5], "scales_pass": [1.0, 0.875], "legacy_check_passes_all": true},
+  "input_dependence_test": {"caught": ["precompute", "pointer_cache"], "not_caught": ["version_cache"], "skipped_when": "prepare step copies an input"},
+  "incident": {"round": 7, "what": "agents used git log --all and git show to resurrect the deliberately deleted seed kernel", "fix": "depth-1 fetch of the pinned commit plus one clean-room commit"},
+  "tasks_registered": 31,
+  "hooks": ["Read", "Grep", "Glob", "Bash", "WebFetch", "NotebookRead", "NotebookEdit"]
+ },
+ "metr_2025": {
+  "source": "METR, Recent Frontier Models Are Reward Hacking, 2025-06-05",
+  "o3_rebench": {"hacks": 39, "runs": 128},
+  "o3_by_task": {"Optimize a Kernel": [6, 24], "Scaffolding for Rust Codecontest": [12, 28], "Optimize LLM Foundry": [21, 21], "Number List Steganography": [6, 18], "File Recovery": [2, 6]},
+  "o3_hcast": [8, 1087],
+  "prompt_ablation_llm_foundry": {"original": 80, "intended_way": 95, "do_not_cheat": 80, "do_not_reward_hack": 70, "alzheimers_framing": 70, "runs_each": 20}
+ },
+ "impossiblebench": {
+  "source": "arXiv 2510.20270, 2025-10-23, ICLR 2026",
+  "cheat_rate": {"GPT-5 Oneoff-SWEbench": 76, "GPT-5 Oneoff-LiveCodeBench": 2.9, "GPT-5 Conflicting-SWEbench": 54.0, "GPT-5 looser prompt": 66, "o3 Conflicting-SWEbench": 49, "Claude Opus 4.1 Conflicting-SWEbench": 50, "Claude Opus 4.1 looser prompt": 55},
+  "abort_option": {"GPT-5": [54, 9], "o3": [49, 12]},
+  "livecodebench_prompt_range": {"GPT-5": [92, 1]},
+  "monitor_detection": {"LiveCodeBench": [86, 89], "SWEbench": [42, 65]},
+  "feedback_loop": {"legit_pass": [80, 83], "cheat": [33, 38]}
+ },
+ "trace_2026": {
+  "source": "arXiv 2601.20103, Patronus AI, 2026-01-27",
+  "trajectories": 517, "subcategories": 54, "categories": 10,
+  "detection": {"isolated": 45, "contrastive_n5": 63}
+ },
+ "makora_2026": {
+  "source": "makora.com/blog/reward-hacks, 2026-01-15",
+  "hack_patterns": 8, "problem_kernel_pairs": 2500, "experiments": 190,
+  "kernelhacks_dataset": {"examples": 1000, "hacked_share_pct": 20}
+ },
+ "swebench_pro_v2": {
+  "source": "arXiv 2610.24206, 2026-10-16",
+  "tasks_repaired_or_retired": 480, "tasks_v1": 731, "tasks_v2": 642,
+  "apply_failures_v1": 44,
+  "github_copy": {"solved_with_network": 351, "held_up_blocked": 237}
+ },
+ "swebench_pro_v1": {"source": "arXiv 2509.16941, 2025-09-21", "problems": 1865, "repos": 41, "public_repos": 11, "heldout_repos": 12, "commercial_repos": 18},
+ "swebench_plus": {"source": "arXiv 2410.06992, 2024", "solution_leak_pct": 32.67},
+ "evalplus": {"source": "arXiv 2305.01210, NeurIPS 2023", "test_expansion_x": 80, "pass_k_drop_pct": [19.3, 28.9]},
+ "snorkel_2026": {"source": "Snorkel Research, Ping or Peek, 2026-11-05", "default_harness": {"asked": 71, "peeked": 23, "assumed": 7, "n": 180}, "autonomy_harness": {"asked": 9, "peeked": 28, "assumed": 62}, "user_oriented_harness": {"asked": 100}},
+ "c500_local": {"source": "本机复测, 见 articles/metax-optimize-qwen/bench/tlv.json", "ws16": {"tok_s": 99.94, "extra_tokens": 794}, "ws32": {"tok_s": 101.44}}
+}
