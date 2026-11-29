@@ -1,12 +1,13 @@
 ---
 title: 怎么让 agent 做搜索,而不是改一版就交:提候选,评,存,选,和三种搭法
 topics: []
-status: draft
-url:
-id:
+status: published
+url: https://zhuanlan.zhihu.com/p/2110344271161312366
+id: 2110344271161312366
 created: 2026-11-29
-published:
+published: 2026-11-29
 tags: [ai-agent, search, harness, alphaevolve, darwin-godel-machine, tirx]
+column: c_2105626406768199400
 ---
 
 2025 年 5 月,DeepMind 公布 AlphaEvolve。它找到了一种把两个 4 × 4 复数矩阵相乘的办法,只用 48 次标量乘法。论文里说这是 "the first improvement, after 56 years, over Strassen's algorithm in this setting"。
