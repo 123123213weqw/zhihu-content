@@ -1,12 +1,13 @@
 ---
 title: 让 agent 写 GPU kernel 怎么防作弊:TIRx-harness 的九道闸门,和一次写进代码注释的事故
 topics: []
-status: draft
-url:
-id:
+status: published
+url: https://zhuanlan.zhihu.com/p/2110289239707498129
+id: 2110289239707498129
 created: 2026-11-28
-published:
+published: 2026-11-29
 tags: [ai-agent, reward-hacking, harness, tirx, gpu-kernel, evaluation]
+column: c_2105626406768199400
 ---
 
 TIRx-harness 的 `evolution/preparation/worktree.py` 里有一段注释:
