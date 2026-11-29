@@ -1,0 +1,56 @@
+{
+ "_note": "原始数字。每条写明出处; 推算都在 calc.py 里做。取数日期 2026-11-29。",
+ "tirx_harness": {
+  "source": "github.com/mlc-ai/TIRx-harness, 提交 57c16b6: evolution/prompts/PROMPT.md, docs/optimization-runs.md。博客 MLC Community, 2026-09-29。",
+  "prompt_goal": "Maintain a compact frontier of reproducibly passing candidates whose optimization mechanisms are materially different. Keep the fastest known candidate, but also keep distinct routes that prevent the search from collapsing onto one local optimum.",
+  "prompt_rules": [
+   "Do not converge on one optimization family.",
+   "Treat diversity as durable search state, not merely round-level scheduling.",
+   "Do not evict a distinct family solely because it is currently slower than the global best.",
+   "Never replace the diverse frontier with only the current fastest family.",
+   "Once the first member is admitted, Git `HEAD` must always represent a passing frontier.",
+   "never use the frontier as an archive"
+  ],
+  "index_fields": ["name", "relative path", "approach family", "distinguishing mechanism", "measured ours", "measured sota", "speedup", "whether it is the current global best", "why this distinct route remains worth retaining"],
+  "orchestrator": {"name": "flame_chase", "budget_example": "24h", "agents": 2},
+  "blog_speedup": {"kda_forward_over_flashkda": 2.94, "kda_backward_over_fla": 6.84, "family_range": [1.33, 6.84]},
+  "web_access": "disabled during optimization"
+ },
+ "flame_chase": {
+  "source": "github.com/humanfia/flame-chase-flow, v0.1.0, 提交 420e349: README.md 和 flame_chase/__init__.py",
+  "agents": 2,
+  "session_per_turn": "fresh",
+  "shared": "the repository",
+  "quotas": ["duration (seconds)", "cost (USD)", "output_tokens"],
+  "on_quota": "cut off at once (graceful=False), the other chaser takes over",
+  "end": "the turn that finds the budget spent ends the run",
+  "resumable": true
+ },
+ "alphaevolve": {
+  "source": "arXiv 2506.13131, v1 2025-06-16; DeepMind 博客 2025-05-14",
+  "v1_date": "2025-06-16", "blog_date": "2025-05-14",
+  "models": {"breadth": "Gemini 2.0 Flash, a higher rate of candidate generation", "depth": "Gemini 2.0 Pro, occasional, higher-quality suggestions"},
+  "database": "inspired by a combination of the MAP elites algorithm and island-based population models",
+  "evaluator": "evaluation cascade with ensembles of test cases of increasing difficulty",
+  "code_scope": {"funsearch_lines": [10, 20], "alphaevolve_lines": "up to hundreds", "markers": ["# EVOLVE-BLOCK-START", "# EVOLVE-BLOCK-END"], "ablation": "No full-file evolution performed worse"},
+  "gemini_kernel": {"tiling_heuristic_speedup_pct": 23, "training_time_reduction_pct": 1},
+  "flashattention": {"blog_speedup_pct": 32.5, "paper_kernel_speedup_pct": 32, "paper_pre_post_pct": 15},
+  "datacenter": {"recovered_pct_of_worldwide_compute": 0.7, "in_production": "over a year"},
+  "math": {"problems": 50, "matched_pct": 75, "improved_pct": 20, "complex_4x4_multiplications": 48, "years_since_strassen": 56, "kissing_number_11d": [593, 592]},
+  "limitation": "The main limitation of AlphaEvolve is that it handles problems for which it is possible to devise an automated evaluator"
+ },
+ "dgm": {
+  "source": "arXiv 2505.22954, v1 2025-05-29 (v3 2026-03-12)。作者 Jenny Zhang, Shengran Hu, Cong Lu, Robert Lange, Jeff Clune",
+  "iterations": 80,
+  "swebench": {"before": 20.0, "after": 50.0},
+  "polyglot": {"before": 14.2, "after": 30.7, "subset_before": 14.0, "subset_after": 38.0, "subset_size": 50},
+  "staged_eval_swebench": {"first": 10, "then": 60, "expanded": 200, "threshold_pct": 40, "rank": "top two"},
+  "run_time_swebench": "about 2 weeks",
+  "base_model": {"self_modification": "Claude 3.5 Sonnet (New)", "eval_swebench": "Claude 3.5 Sonnet (New)", "eval_polyglot": "o3-mini"},
+  "transfer": {"o3-mini": [23.0, 33.0], "Claude 3.7 Sonnet": [19.0, 59.5], "swe_tasks": 200, "swe_to_polyglot": 28.9, "polyglot_to_swe": 24.5},
+  "safety": "All agent execution and self-modification processes are conducted within isolated sandboxed environments",
+  "parent_selection": "roughly proportional to each agent's performance score and inversely proportional to the number of its children"
+ },
+ "impossiblebench": {"source": "arXiv 2510.20270", "feedback_loop": {"legit_pass": [80, 83], "cheat": [33, 38]}},
+ "metr_long_tasks": {"source": "arXiv 2503.14499, v1 2025-03-18, NeurIPS 2025", "horizon_50pct_minutes": 50, "doubling_months": 7, "since": 2019, "model": "Claude 3.7 Sonnet"}
+}

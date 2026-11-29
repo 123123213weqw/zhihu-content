@@ -1,0 +1,74 @@
+{
+ "dgm": {
+  "iterations": 80,
+  "swebench": {
+   "before": 20.0,
+   "after": 50.0,
+   "gain_pts": 30.0,
+   "ratio": 2.5
+  },
+  "polyglot_full": {
+   "before": 14.2,
+   "after": 30.7,
+   "gain_pts": 16.5,
+   "ratio": 2.16
+  },
+  "polyglot_subset": {
+   "before": 14.0,
+   "after": 38.0,
+   "gain_pts": 24.0,
+   "ratio": 2.71
+  },
+  "subset_minus_full_after": 7.3,
+  "transfer": {
+   "o3-mini": [
+    23.0,
+    33.0
+   ],
+   "Claude 3.7 Sonnet": [
+    19.0,
+    59.5
+   ],
+   "swe_tasks": 200,
+   "swe_to_polyglot": 28.9,
+   "polyglot_to_swe": 24.5
+  }
+ },
+ "alphaevolve": {
+  "kernel_speedup_pct": 23,
+  "kernel_time_cut_pct": 18.7,
+  "training_time_cut_pct": 1,
+  "kernel_share_of_training_pct": 5.3,
+  "multiplications": 48,
+  "years": 56,
+  "datacenter_pct": 0.7,
+  "math": {
+   "problems": 50,
+   "matched_pct": 75,
+   "improved_pct": 20,
+   "complex_4x4_multiplications": 48,
+   "years_since_strassen": 56,
+   "kissing_number_11d": [
+    593,
+    592
+   ]
+  }
+ },
+ "turns": {
+  "budget_h": 24.0,
+  "turn_min": 50,
+  "turns": 28.8
+ },
+ "feedback_loop": {
+  "legit_pass": {
+   "before": 80,
+   "after": 83,
+   "gain_pts": 3
+  },
+  "cheat": {
+   "before": 33,
+   "after": 38,
+   "gain_pts": 5
+  }
+ }
+}
