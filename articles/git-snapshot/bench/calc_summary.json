@@ -1,0 +1,604 @@
+{
+ "env": {
+  "real": {
+   "git": "git version 2.43.0",
+   "date": "2026-11-29 16:46:46 +0800",
+   "cpu": "13th Gen Intel(R) Core(TM) i7-13790F",
+   "kernel": "7.0.0-44-generic"
+  },
+  "naive": {
+   "git": "git version 2.43.0",
+   "date": "2026-11-29 16:49:12 +0800",
+   "cpu": "13th Gen Intel(R) Core(TM) i7-13790F",
+   "kernel": "7.0.0-44-generic"
+  },
+  "status": {
+   "git": "git version 2.43.0",
+   "date": "2026-11-29 16:48:04 +0800",
+   "cpu": "13th Gen Intel(R) Core(TM) i7-13790F",
+   "kernel": "7.0.0-44-generic"
+  },
+  "tiny": {
+   "git": "git version 2.43.0",
+   "date": "2026-11-29 16:45:37 +0800",
+   "cpu": "13th Gen Intel(R) Core(TM) i7-13790F",
+   "kernel": "7.0.0-44-generic"
+  }
+ },
+ "repo": {
+  "head": "03b41523c576f26ad34085378717a0c1b287470f",
+  "describe": "v2.56.1",
+  "commits": 82454,
+  "merges": 21328,
+  "tags": 1019,
+  "first_commit_date": "2005-04-07",
+  "head_date": "2026-10-17"
+ },
+ "tiny": {
+  "graph": {
+   "objects": {
+    "blob": 4,
+    "tree": 3,
+    "commit": 1,
+    "tag": 0,
+    "total": 8
+   },
+   "root_tree": "bc5cad1c437989a020426202dc8286c2785a723f",
+   "commit": "31733a1f8e340b53418f92c57697c22875d5b092",
+   "src_tree": "bab0acc124de72943eaf87bedabaf71bdb083748",
+   "docs_tree": "15365200c82784e67de517ca8cbdda00e59681e0",
+   "blobs": {
+    "README.md": "fc72a5c1094e203eefcd1c710f060957ebbbaac4",
+    "src/main.py": "aa38670b14442de95f6da875d1c9ac25e15c8713",
+    "src/util.py": "4693ad3cf8b0903b98497fb89b8b524fbf1b93f4",
+    "docs/guide.md": "38f533bde4be3586ed90d7e45467bfb19318e382"
+   },
+   "root_tree_text": "100644 blob fc72a5c1094e203eefcd1c710f060957ebbbaac4\tREADME.md\n040000 tree 15365200c82784e67de517ca8cbdda00e59681e0\tdocs\n040000 tree bab0acc124de72943eaf87bedabaf71bdb083748\tsrc",
+   "root_tree_raw_hex": "31 30 30 36 34 34 20 52 45 41 44 4d 45 2e 6d 64 00 fc 72 a5 c1 09 4e 20 3e ef cd 1c 71 0f 06 09 57 eb bb aa c4 34 30 30 30 30 20 64 6f 63 73 00 15 36 52 00 c8 27 84 e6 7d e5 17 ca 8c bd da 00",
+   "root_tree_bytes": 98,
+   "commit_text": "tree bc5cad1c437989a020426202dc8286c2785a723f\nauthor Bench <bench@example.com> 1767225600 +0000\ncommitter Bench <bench@example.com> 1767225600 +0000\n\nfirst"
+  },
+  "change_one": {
+   "new": {
+    "blob": 1,
+    "tree": 2,
+    "commit": 1,
+    "tag": 0,
+    "total": 4
+   },
+   "after": {
+    "commit": "4c06a5f7a9ceaacb01dda7ca6118ac1534136081",
+    "root_tree": "8b6236883113f0e1af69ace1afecedb26a32d7cb",
+    "src_tree": "0569866a5548daa94a4730955804aea9415bb120",
+    "docs_tree": "15365200c82784e67de517ca8cbdda00e59681e0",
+    "blobs": {
+     "README.md": "fc72a5c1094e203eefcd1c710f060957ebbbaac4",
+     "src/main.py": "aa38670b14442de95f6da875d1c9ac25e15c8713",
+     "src/util.py": "b2db1f144d0a4f615bd8e565a364c354da7202f4",
+     "docs/guide.md": "38f533bde4be3586ed90d7e45467bfb19318e382"
+    }
+   },
+   "same_as_before": {
+    "docs_tree": true,
+    "README.md": true,
+    "src/main.py": true,
+    "src_tree": false,
+    "root_tree": false
+   }
+  },
+  "rename_only": {
+   "blob": 0,
+   "tree": 2,
+   "commit": 1,
+   "tag": 0,
+   "total": 3
+  },
+  "depth": [
+   [
+    1,
+    3,
+    1,
+    1,
+    1
+   ],
+   [
+    2,
+    4,
+    1,
+    2,
+    1
+   ],
+   [
+    3,
+    5,
+    1,
+    3,
+    1
+   ],
+   [
+    4,
+    6,
+    1,
+    4,
+    1
+   ],
+   [
+    5,
+    7,
+    1,
+    5,
+    1
+   ],
+   [
+    6,
+    8,
+    1,
+    6,
+    1
+   ],
+   [
+    7,
+    9,
+    1,
+    7,
+    1
+   ],
+   [
+    8,
+    10,
+    1,
+    8,
+    1
+   ]
+  ],
+  "depth_formula_ok": true,
+  "same": {
+   "blobs_equal": {
+    "README.md": true,
+    "src/main.py": true,
+    "src/util.py": true,
+    "docs/guide.md": true
+   },
+   "src_tree_equal": true,
+   "doc_tree_equal": true,
+   "root_tree_equal": false,
+   "src_tree_changed": true,
+   "twice": {
+    "commit_a": "2c4a3e7b7529a9c6824880e9fdc8c3447997ff11",
+    "commit_b": "2134ae09ad84dc3a7cbc9b6246d1ddb8aefd2e66",
+    "tree_a": "978ddc568d85a22cb66587ba325805dd7c4d184a",
+    "tree_b": "978ddc568d85a22cb66587ba325805dd7c4d184a",
+    "tree_equal": true,
+    "commit_text_b": "tree 978ddc568d85a22cb66587ba325805dd7c4d184a\nparent 2c4a3e7b7529a9c6824880e9fdc8c3447997ff11\nauthor Bench <bench@example.com> 1767225780 +0000\ncommitter Bench <bench@example.com> 1767225780 +0000\n\nsame tree again"
+   }
+  },
+  "hand": {
+   "commit": {
+    "git": "2134ae09ad84dc3a7cbc9b6246d1ddb8aefd2e66",
+    "hashlib": "2134ae09ad84dc3a7cbc9b6246d1ddb8aefd2e66"
+   },
+   "root_tree": {
+    "git": "978ddc568d85a22cb66587ba325805dd7c4d184a",
+    "hashlib": "978ddc568d85a22cb66587ba325805dd7c4d184a"
+   },
+   "blob_util": {
+    "git": "b2db1f144d0a4f615bd8e565a364c354da7202f4",
+    "hashlib": "b2db1f144d0a4f615bd8e565a364c354da7202f4"
+   },
+   "hello_world": {
+    "hashlib": "3b18e512dba79e4c8300dd08aeb37f8e728b8dad",
+    "git": "3b18e512dba79e4c8300dd08aeb37f8e728b8dad"
+   },
+   "hello_header": "blob 12\\0hello world\\n",
+   "all_equal": true
+  },
+  "chain": {
+   "n": 20,
+   "rewritten_index": 9,
+   "rewritten_message": "c10, 说明改了",
+   "plumbing_reproduces": true,
+   "n_changed": 11,
+   "changed_from": 9,
+   "tip_tree_old": "75189308c09b7ce83687a96777d4ebd1fe5b34f0",
+   "tip_tree_new": "75189308c09b7ce83687a96777d4ebd1fe5b34f0",
+   "push_rejected_returncode": 1,
+   "push_rejected_stderr": "To /tmp/git-bench-tiny-213crypv/origin.git\n ! [rejected]        main -> main (non-fast-forward)\nerror: failed to push some refs to '/tmp/git-bench-tiny-213crypv/origin.git'\nhint: Updates were rejected because the tip of your current branch is behind\nhint: its remote counterpart. If you want to integrate the remote changes,\nhint: use 'git pull' before pushing again.\nhint: See the 'Note about fast-forwards' in 'git push --help' for details.",
+   "force_push_head_on_origin": true,
+   "old": [
+    "92bea50416ddcf93e8ac133a641c893f33397e5c",
+    "e6ad9fe37dfe955f71b91da1395e270377749ca8",
+    "03f3aaaa98859e184f793e0b438a00d41880633f",
+    "935dc27ac9f4f3a4887b3dc368599e5c7d53bf26",
+    "311b18b74c0d5b8f0e7cb7d988c8a60aa7048914",
+    "759441e5e1de638f2e9ae538af14182a0d0d0387",
+    "e4f4c4dc7f78714bd92301f584fc2e903fa538a2",
+    "f6d3e5f0baa9e81bff80321acfa07fe99c16d595",
+    "da27d31a161e28faa427d4173f5b55cd89469d99",
+    "07c983858fac95303de74324782f01021ca4d56d",
+    "752f8cbc82cd31be34a7e6049f07f363fc1fde47",
+    "850414cbc5b5cc1b5320a652a6dc6f21c88144fa",
+    "acc4223e1bff18727fa04e0dbdf400a69f81c2a6",
+    "ed7d1a93412540d9159c1f3421957e611c926cc2",
+    "4417f919a041434ffd104871b0399d78a9bed0af",
+    "c888cb2020ed738e576dfa0eafb0c0ebdbefe3db",
+    "7545b80775382312e59e8b80dd9c3c78ed29a22d",
+    "6772875c58bf1f534190deb49db58a93b8febe85",
+    "0072db957bea53c685b7bbec698abf47909a97b9",
+    "c723e179d26481c1a9f50c03e2dec16e5b2f9038"
+   ],
+   "new": [
+    "92bea50416ddcf93e8ac133a641c893f33397e5c",
+    "e6ad9fe37dfe955f71b91da1395e270377749ca8",
+    "03f3aaaa98859e184f793e0b438a00d41880633f",
+    "935dc27ac9f4f3a4887b3dc368599e5c7d53bf26",
+    "311b18b74c0d5b8f0e7cb7d988c8a60aa7048914",
+    "759441e5e1de638f2e9ae538af14182a0d0d0387",
+    "e4f4c4dc7f78714bd92301f584fc2e903fa538a2",
+    "f6d3e5f0baa9e81bff80321acfa07fe99c16d595",
+    "da27d31a161e28faa427d4173f5b55cd89469d99",
+    "49d4491d7b87eff3f4d8352c629731bc7419ad62",
+    "edffb6cf755b46a2349a11ec224ec44f2d3b2ccd",
+    "185d5997a56e7973c75058a96a2c30d993fded30",
+    "b26618e5ddbe6e9c5ef5861b5c43cbdd742df1d9",
+    "e99017872b6a67008efaac2e74a0e5f6ccf6fdab",
+    "727609623f51cfeb099d776e10aaca0e0f50fc79",
+    "fcc6c27cfac81f4afcd074bae0fc840b1cd9ccb3",
+    "ad3095de5c4a9ccdd52702ad5573939570174357",
+    "415fb0fe231ca5aa59d2cdd28f04eaa46f97bc2e",
+    "cdceac0ed44a2310e9f31be511ec5ba3917cd29e",
+    "1d3a2671f2bf4c6053db70a9a38e3dae9e3da433"
+   ]
+  },
+  "branch": {
+   "HEAD": {
+    "content": "ref: refs/heads/main\n",
+    "bytes": 21
+   },
+   "refs/heads/main": {
+    "content": "1d3a2671f2bf4c6053db70a9a38e3dae9e3da433\n",
+    "bytes": 41
+   },
+   "short": "1d3a267",
+   "full": "1d3a2671f2bf4c6053db70a9a38e3dae9e3da433"
+  }
+ },
+ "copy": {
+  "head_files": 4861,
+  "head_bytes": 50165862,
+  "n_commits": 100,
+  "copy_bytes": 4840479850,
+  "t_copy_each_median": 0.2401173670004937,
+  "t_cp_worktree": 0.14538600999912887,
+  "git_objects": 3081,
+  "git_by_type": {
+   "commit": 517,
+   "tree": 1274,
+   "blob": 1290
+  },
+  "git_bytes_uncompressed": 100065322,
+  "git_bytes_on_disk": 5971800,
+  "copy_over_git_on_disk": 810.5562560701966,
+  "copy_over_git_uncompressed": 48.37320015819267,
+  "commits_in_history": 82454,
+  "git_dir_bytes": 341951692,
+  "mean_tree_bytes": 22391111.121666666,
+  "copy_all_history": 1846236676425.9033,
+  "copy_all_history_over_git_dir": 5399.115488002625
+ },
+ "find": {
+  "tag_a": "v2.56.0",
+  "tag_b": "v2.56.1",
+  "files": 4861,
+  "diff_rq_ms": 37.24735600007989,
+  "diff_rq_lines": 44,
+  "git_diff_ms": 1.6026680004870286,
+  "git_diff_tree_ms": 1.7949409993889276,
+  "git_changed_files": 44,
+  "top_level": [
+   {
+    "path": "Documentation",
+    "status": "M"
+   },
+   {
+    "path": "GIT-VERSION-GEN",
+    "status": "M"
+   },
+   {
+    "path": "Makefile",
+    "status": "M"
+   },
+   {
+    "path": "RelNotes",
+    "status": "M"
+   },
+   {
+    "path": "apply.c",
+    "status": "M"
+   },
+   {
+    "path": "base85.c",
+    "status": "M"
+   },
+   {
+    "path": "base85.h",
+    "status": "M"
+   },
+   {
+    "path": "builtin",
+    "status": "M"
+   },
+   {
+    "path": "ci",
+    "status": "M"
+   },
+   {
+    "path": "commit.c",
+    "status": "M"
+   },
+   {
+    "path": "connect.c",
+    "status": "M"
+   },
+   {
+    "path": "diff.c",
+    "status": "M"
+   },
+   {
+    "path": "environment.c",
+    "status": "M"
+   },
+   {
+    "path": "environment.h",
+    "status": "M"
+   },
+   {
+    "path": "git-compat-util.h",
+    "status": "M"
+   },
+   {
+    "path": "git-curl-compat.h",
+    "status": "M"
+   },
+   {
+    "path": "http.c",
+    "status": "M"
+   },
+   {
+    "path": "read-cache.c",
+    "status": "M"
+   },
+   {
+    "path": "t",
+    "status": "M"
+   },
+   {
+    "path": "xdiff",
+    "status": "M"
+   }
+  ],
+  "diff_over_git": 23.24084338662838
+ },
+ "chain": {
+  "path": "Makefile",
+  "n": 1500,
+  "lines_last": 4136,
+  "full_bytes": 88740378,
+  "delta_bytes": 654496,
+  "delta_count": 1499,
+  "max_delta_bytes": 15503,
+  "git_loose_bytes": 29363866,
+  "git_pack_bytes": 1359823,
+  "git_pack_objects": 4492,
+  "git_pack_blobs": 1496,
+  "git_pack_deltas": 1455,
+  "git_lookup_by_rev_median_us": 29.854500098736025,
+  "git_lookup_by_rev_p90_us": 75.42399907833897,
+  "git_lookup_by_sha_median_us": 20.143001165706664,
+  "corrupt_index": 750,
+  "chain_lines_wrong_next": 1,
+  "chain_lines_wrong_at_end": 0,
+  "git_cat_file_returncode": 128,
+  "git_cat_file_stderr": "error: inflate: data stream error (invalid distance too far back)\nfatal: unable to stream be1838953451f78443ab1a97f569428b2001fcfb to stdout",
+  "git_fsck_returncode": 3,
+  "git_fsck_lines": [
+   "missing blob be1838953451f78443ab1a97f569428b2001fcfb",
+   "error: inflate: data stream error (invalid distance too far back)",
+   "error: corrupt loose object 'be1838953451f78443ab1a97f569428b2001fcfb'",
+   "error: unable to unpack contents of .git/objects/be/1838953451f78443ab1a97f569428b2001fcfb",
+   "error: be1838953451f78443ab1a97f569428b2001fcfb: object corrupt or missing: .git/objects/be/1838953451f78443ab1a97f569428b2001fcfb"
+  ],
+  "forward_last_ms": 10.591738000584883,
+  "forward_half_ms": 2.5064049987122416,
+  "backward_first_ms": 10.120879000169225,
+  "backward_half_ms": 7.670413999221637,
+  "full_over_delta": 135.5858217620887,
+  "full_over_pack": 65.25877117830777,
+  "delta_per_version": 436.62174783188794,
+  "forward_over_git": 354.7786084360968,
+  "backward_over_git": 339.0068152773297
+ },
+ "objects": {
+  "by_type": {
+   "commit": 86451,
+   "blob": 167645,
+   "tree": 170196,
+   "tag": 1017
+  },
+  "total": 425309,
+  "n_delta": 322310,
+  "delta_share": 0.7578254868813028,
+  "uncompressed": 8433992212,
+  "on_disk": 327745602,
+  "ratio": 25.733349770472284,
+  "uncompressed_by_type": {
+   "commit": 62952779,
+   "blob": 5736683301,
+   "tree": 2633584325,
+   "tag": 771807
+  },
+  "on_disk_by_type": {
+   "commit": 35477930,
+   "blob": 211778745,
+   "tree": 79879144,
+   "tag": 609783
+  },
+  "pack_bytes": 339654656,
+  "per_commit": 102287.24151648191
+ },
+ "trees": {
+  "n_trees": 170196,
+  "entries": 60173546,
+  "blob_entries": 57130983,
+  "tree_entries": 3007802,
+  "unique_blobs": 167644,
+  "reuse": 340.78751998282075,
+  "entries_per_tree_median": 330.0,
+  "entries_per_tree_max": 1213,
+  "unique_tree_targets": 84307,
+  "root_trees": 85889,
+  "entries_per_commit": 729.7832245858297
+ },
+ "head": {
+  "root": "bc7f15f9a81ecb12d1add196786608b552f6273d",
+  "files": 4861,
+  "trees": 225,
+  "max_depth": 8,
+  "bytes": 50165862
+ },
+ "per_commit": {
+  "n_sampled": 1200,
+  "non_merge_commits": 61126,
+  "total_median": 4,
+  "total_p75": 5,
+  "total_p90": 8,
+  "total_max": 133,
+  "share_le_10": 0.9641666666666666,
+  "share_le_50": 0.9991666666666666,
+  "blob_median": 1,
+  "blob_p90": 4,
+  "blob_max": 128,
+  "tree_median": 2,
+  "tree_p90": 3,
+  "tree_max": 8,
+  "share_blob_le_3": 0.8808333333333334,
+  "mean_tree_bytes": 22391111.121666666,
+  "hist": {
+   "1": 0,
+   "2": 0,
+   "3": 324,
+   "4": 382,
+   "5": 217,
+   "6": 92,
+   "7": 62,
+   "8": 40,
+   "9": 25,
+   "10": 15,
+   "11": 15,
+   "12": 3,
+   "13": 5,
+   "14": 4,
+   "15": 2,
+   "16": 2,
+   "17": 0,
+   "18": 4,
+   "19": 0,
+   "20": 0,
+   "21": 0,
+   "22": 1,
+   "23": 2,
+   "24": 0,
+   "25": 1,
+   "26": 1,
+   "27": 0,
+   "28": 0,
+   "29": 0,
+   "30": 0,
+   "31": 0,
+   "32": 0,
+   "33": 0,
+   "34": 0,
+   "35": 0,
+   "36": 0,
+   "37": 0,
+   "38": 0,
+   "39": 0,
+   "40": 0,
+   "41": 0,
+   "42": 0,
+   "43": 0,
+   "44": 1,
+   "45": 0,
+   "46": 0,
+   "47": 0,
+   "48": 0,
+   "49": 0,
+   "50": 1,
+   "51": 0,
+   "52": 0,
+   "53": 0,
+   "54": 0,
+   "55": 0,
+   "56": 0,
+   "57": 0,
+   "58": 0,
+   "59": 0,
+   "60": 0
+  }
+ },
+ "fsck": {
+  "seconds": 25.647193119000804,
+  "returncode": 0,
+  "n_lines": 1,
+  "lines": [
+   "warning in tag d6602ec5194c87b0fc87103ca4d67251c76f233a: missingTaggerEntry: invalid format - expected 'tagger' line"
+  ]
+ },
+ "abbrev": {
+  "short": "03b41523c5",
+  "length": 10,
+  "core_abbrev": ""
+ },
+ "collision": {
+  "objects": 425309,
+  "space": 1461501637330902918203684832716283019655932542976,
+  "prob": 6.188406346993533e-38,
+  "objects_for_1e-6": 1.7096792900020184e+21,
+  "objects_for_1e-2": 1.7096792900020184e+23
+ },
+ "status": {
+  "files": 4859,
+  "bytes": 50166128,
+  "add_s": 0.6867867709988786,
+  "add_mb_per_s": 73.04469177098042,
+  "objects_written": 4745,
+  "dedup_files": 114,
+  "object_bytes": 16376263,
+  "commit_s": 0.022043035000024247,
+  "index_entries": 4861,
+  "index_bytes": 462760,
+  "index_bytes_per_entry": 95.19851882328739,
+  "write_tree_equals_head": true,
+  "t_write_tree_ms": 1.9232740014558658,
+  "ls_files": [
+   "100644 fd4fb56b6d56789369d4824ad10999369127f5c7 0\t.b4-config",
+   "100644 8168d8a10b3a9e14f6c019e8ffbe5a71dc307d8b 0\t.b4-cover-template",
+   "100644 fef04a38402fee6465a6a4225374d493b47421c0 0\t.cirrus.yml"
+  ],
+  "ls_tree": [
+   "100644 blob fd4fb56b6d56789369d4824ad10999369127f5c7\t.b4-config",
+   "100644 blob 8168d8a10b3a9e14f6c019e8ffbe5a71dc307d8b\t.b4-cover-template",
+   "100644 blob fef04a38402fee6465a6a4225374d493b47421c0\t.cirrus.yml"
+  ],
+  "clean_ms": 5.331763000867795,
+  "one_file_ms": 5.2359429992066,
+  "diff_stat_ms": 2.792109999063541,
+  "touch_s": 0.11648369700014882,
+  "after_touch_ms": 5.326430999048171,
+  "touch_over_clean": 21.847125797074998,
+  "touch_over_clean_ms": 116.48369700014882,
+  "hash_object_s": 0.10113977999935742,
+  "hashlib_s": 0.04318751999926462,
+  "hash_object_mb_per_s": 496.0107684663614,
+  "add_over_hash_object": 6.790471276516937
+ }
+}

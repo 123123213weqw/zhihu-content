@@ -1,0 +1,292 @@
+{
+ "env": {
+  "git": "git version 2.43.0",
+  "date": "2026-11-29 16:45:37 +0800",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13790F",
+  "kernel": "7.0.0-44-generic"
+ },
+ "object_graph": {
+  "commit": "31733a1f8e340b53418f92c57697c22875d5b092",
+  "root_tree": "bc5cad1c437989a020426202dc8286c2785a723f",
+  "src_tree": "bab0acc124de72943eaf87bedabaf71bdb083748",
+  "docs_tree": "15365200c82784e67de517ca8cbdda00e59681e0",
+  "blobs": {
+   "README.md": "fc72a5c1094e203eefcd1c710f060957ebbbaac4",
+   "src/main.py": "aa38670b14442de95f6da875d1c9ac25e15c8713",
+   "src/util.py": "4693ad3cf8b0903b98497fb89b8b524fbf1b93f4",
+   "docs/guide.md": "38f533bde4be3586ed90d7e45467bfb19318e382"
+  },
+  "root_tree_text": "100644 blob fc72a5c1094e203eefcd1c710f060957ebbbaac4\tREADME.md\n040000 tree 15365200c82784e67de517ca8cbdda00e59681e0\tdocs\n040000 tree bab0acc124de72943eaf87bedabaf71bdb083748\tsrc",
+  "src_tree_text": "100644 blob aa38670b14442de95f6da875d1c9ac25e15c8713\tmain.py\n100644 blob 4693ad3cf8b0903b98497fb89b8b524fbf1b93f4\tutil.py",
+  "root_tree_raw_hex": "31 30 30 36 34 34 20 52 45 41 44 4d 45 2e 6d 64 00 fc 72 a5 c1 09 4e 20 3e ef cd 1c 71 0f 06 09 57 eb bb aa c4 34 30 30 30 30 20 64 6f 63 73 00 15 36 52 00 c8 27 84 e6 7d e5 17 ca 8c bd da 00",
+  "root_tree_bytes": 98,
+  "commit_text": "tree bc5cad1c437989a020426202dc8286c2785a723f\nauthor Bench <bench@example.com> 1767225600 +0000\ncommitter Bench <bench@example.com> 1767225600 +0000\n\nfirst",
+  "objects_by_type": {
+   "blob": 4,
+   "tree": 3,
+   "commit": 1,
+   "tag": 0,
+   "total": 8
+  }
+ },
+ "change_one": {
+  "new_objects": [
+   {
+    "sha": "0569866a5548daa94a4730955804aea9415bb120",
+    "type": "tree"
+   },
+   {
+    "sha": "4c06a5f7a9ceaacb01dda7ca6118ac1534136081",
+    "type": "commit"
+   },
+   {
+    "sha": "8b6236883113f0e1af69ace1afecedb26a32d7cb",
+    "type": "tree"
+   },
+   {
+    "sha": "b2db1f144d0a4f615bd8e565a364c354da7202f4",
+    "type": "blob"
+   }
+  ],
+  "by_type": {
+   "blob": 1,
+   "tree": 2,
+   "commit": 1,
+   "tag": 0,
+   "total": 4
+  },
+  "removed": [],
+  "after": {
+   "commit": "4c06a5f7a9ceaacb01dda7ca6118ac1534136081",
+   "root_tree": "8b6236883113f0e1af69ace1afecedb26a32d7cb",
+   "src_tree": "0569866a5548daa94a4730955804aea9415bb120",
+   "docs_tree": "15365200c82784e67de517ca8cbdda00e59681e0",
+   "blobs": {
+    "README.md": "fc72a5c1094e203eefcd1c710f060957ebbbaac4",
+    "src/main.py": "aa38670b14442de95f6da875d1c9ac25e15c8713",
+    "src/util.py": "b2db1f144d0a4f615bd8e565a364c354da7202f4",
+    "docs/guide.md": "38f533bde4be3586ed90d7e45467bfb19318e382"
+   }
+  },
+  "same_as_before": {
+   "docs_tree": true,
+   "README.md": true,
+   "src/main.py": true,
+   "src_tree": false,
+   "root_tree": false
+  }
+ },
+ "rename_only": {
+  "commit": "2c4a3e7b7529a9c6824880e9fdc8c3447997ff11",
+  "by_type": {
+   "blob": 0,
+   "tree": 2,
+   "commit": 1,
+   "tag": 0,
+   "total": 3
+  },
+  "new_objects": [
+   {
+    "sha": "2c4a3e7b7529a9c6824880e9fdc8c3447997ff11",
+    "type": "commit"
+   },
+   {
+    "sha": "6c493403fe3ca18b3ce7ccc3cbafa4bdbb56920b",
+    "type": "tree"
+   },
+   {
+    "sha": "978ddc568d85a22cb66587ba325805dd7c4d184a",
+    "type": "tree"
+   }
+  ],
+  "helper_blob": "b2db1f144d0a4f615bd8e565a364c354da7202f4",
+  "blob_same_as_util": true
+ },
+ "depth": [
+  {
+   "depth": 1,
+   "path": "file.txt",
+   "blob": 1,
+   "tree": 1,
+   "commit": 1,
+   "tag": 0,
+   "total": 3
+  },
+  {
+   "depth": 2,
+   "path": "d0/file.txt",
+   "blob": 1,
+   "tree": 2,
+   "commit": 1,
+   "tag": 0,
+   "total": 4
+  },
+  {
+   "depth": 3,
+   "path": "d0/d1/file.txt",
+   "blob": 1,
+   "tree": 3,
+   "commit": 1,
+   "tag": 0,
+   "total": 5
+  },
+  {
+   "depth": 4,
+   "path": "d0/d1/d2/file.txt",
+   "blob": 1,
+   "tree": 4,
+   "commit": 1,
+   "tag": 0,
+   "total": 6
+  },
+  {
+   "depth": 5,
+   "path": "d0/d1/d2/d3/file.txt",
+   "blob": 1,
+   "tree": 5,
+   "commit": 1,
+   "tag": 0,
+   "total": 7
+  },
+  {
+   "depth": 6,
+   "path": "d0/d1/d2/d3/d4/file.txt",
+   "blob": 1,
+   "tree": 6,
+   "commit": 1,
+   "tag": 0,
+   "total": 8
+  },
+  {
+   "depth": 7,
+   "path": "d0/d1/d2/d3/d4/d5/file.txt",
+   "blob": 1,
+   "tree": 7,
+   "commit": 1,
+   "tag": 0,
+   "total": 9
+  },
+  {
+   "depth": 8,
+   "path": "d0/d1/d2/d3/d4/d5/d6/file.txt",
+   "blob": 1,
+   "tree": 8,
+   "commit": 1,
+   "tag": 0,
+   "total": 10
+  }
+ ],
+ "same_content": {
+  "commit": "e331d9f270c92a84fbbee36a4c4ab7d2351507f7",
+  "blobs_equal": {
+   "README.md": true,
+   "src/main.py": true,
+   "src/util.py": true,
+   "docs/guide.md": true
+  },
+  "src_tree": "bab0acc124de72943eaf87bedabaf71bdb083748",
+  "src_tree_equal": true,
+  "doc_tree": "15365200c82784e67de517ca8cbdda00e59681e0",
+  "doc_tree_equal_to_docs_tree": true,
+  "root_tree_equal": false,
+  "src_tree_after_extra": "0d080ff4db93815f2d325f08d1a036bfa96a6336",
+  "src_tree_changed": true,
+  "twice": {
+   "commit_a": "2c4a3e7b7529a9c6824880e9fdc8c3447997ff11",
+   "commit_b": "2134ae09ad84dc3a7cbc9b6246d1ddb8aefd2e66",
+   "tree_a": "978ddc568d85a22cb66587ba325805dd7c4d184a",
+   "tree_b": "978ddc568d85a22cb66587ba325805dd7c4d184a",
+   "tree_equal": true,
+   "commit_text_b": "tree 978ddc568d85a22cb66587ba325805dd7c4d184a\nparent 2c4a3e7b7529a9c6824880e9fdc8c3447997ff11\nauthor Bench <bench@example.com> 1767225780 +0000\ncommitter Bench <bench@example.com> 1767225780 +0000\n\nsame tree again"
+  }
+ },
+ "hand_hash": {
+  "commit": {
+   "git": "2134ae09ad84dc3a7cbc9b6246d1ddb8aefd2e66",
+   "hashlib": "2134ae09ad84dc3a7cbc9b6246d1ddb8aefd2e66"
+  },
+  "root_tree": {
+   "git": "978ddc568d85a22cb66587ba325805dd7c4d184a",
+   "hashlib": "978ddc568d85a22cb66587ba325805dd7c4d184a"
+  },
+  "blob_util": {
+   "git": "b2db1f144d0a4f615bd8e565a364c354da7202f4",
+   "hashlib": "b2db1f144d0a4f615bd8e565a364c354da7202f4"
+  },
+  "hello_world": {
+   "hashlib": "3b18e512dba79e4c8300dd08aeb37f8e728b8dad",
+   "git": "3b18e512dba79e4c8300dd08aeb37f8e728b8dad"
+  },
+  "hello_header": "blob 12\\0hello world\\n",
+  "all_equal": true
+ },
+ "hash_chain": {
+  "n": 20,
+  "rewritten_index": 9,
+  "rewritten_message": "c10, 说明改了",
+  "plumbing_reproduces": true,
+  "n_changed": 11,
+  "changed_from": 9,
+  "old": [
+   "92bea50416ddcf93e8ac133a641c893f33397e5c",
+   "e6ad9fe37dfe955f71b91da1395e270377749ca8",
+   "03f3aaaa98859e184f793e0b438a00d41880633f",
+   "935dc27ac9f4f3a4887b3dc368599e5c7d53bf26",
+   "311b18b74c0d5b8f0e7cb7d988c8a60aa7048914",
+   "759441e5e1de638f2e9ae538af14182a0d0d0387",
+   "e4f4c4dc7f78714bd92301f584fc2e903fa538a2",
+   "f6d3e5f0baa9e81bff80321acfa07fe99c16d595",
+   "da27d31a161e28faa427d4173f5b55cd89469d99",
+   "07c983858fac95303de74324782f01021ca4d56d",
+   "752f8cbc82cd31be34a7e6049f07f363fc1fde47",
+   "850414cbc5b5cc1b5320a652a6dc6f21c88144fa",
+   "acc4223e1bff18727fa04e0dbdf400a69f81c2a6",
+   "ed7d1a93412540d9159c1f3421957e611c926cc2",
+   "4417f919a041434ffd104871b0399d78a9bed0af",
+   "c888cb2020ed738e576dfa0eafb0c0ebdbefe3db",
+   "7545b80775382312e59e8b80dd9c3c78ed29a22d",
+   "6772875c58bf1f534190deb49db58a93b8febe85",
+   "0072db957bea53c685b7bbec698abf47909a97b9",
+   "c723e179d26481c1a9f50c03e2dec16e5b2f9038"
+  ],
+  "new": [
+   "92bea50416ddcf93e8ac133a641c893f33397e5c",
+   "e6ad9fe37dfe955f71b91da1395e270377749ca8",
+   "03f3aaaa98859e184f793e0b438a00d41880633f",
+   "935dc27ac9f4f3a4887b3dc368599e5c7d53bf26",
+   "311b18b74c0d5b8f0e7cb7d988c8a60aa7048914",
+   "759441e5e1de638f2e9ae538af14182a0d0d0387",
+   "e4f4c4dc7f78714bd92301f584fc2e903fa538a2",
+   "f6d3e5f0baa9e81bff80321acfa07fe99c16d595",
+   "da27d31a161e28faa427d4173f5b55cd89469d99",
+   "49d4491d7b87eff3f4d8352c629731bc7419ad62",
+   "edffb6cf755b46a2349a11ec224ec44f2d3b2ccd",
+   "185d5997a56e7973c75058a96a2c30d993fded30",
+   "b26618e5ddbe6e9c5ef5861b5c43cbdd742df1d9",
+   "e99017872b6a67008efaac2e74a0e5f6ccf6fdab",
+   "727609623f51cfeb099d776e10aaca0e0f50fc79",
+   "fcc6c27cfac81f4afcd074bae0fc840b1cd9ccb3",
+   "ad3095de5c4a9ccdd52702ad5573939570174357",
+   "415fb0fe231ca5aa59d2cdd28f04eaa46f97bc2e",
+   "cdceac0ed44a2310e9f31be511ec5ba3917cd29e",
+   "1d3a2671f2bf4c6053db70a9a38e3dae9e3da433"
+  ],
+  "tip_tree_old": "75189308c09b7ce83687a96777d4ebd1fe5b34f0",
+  "tip_tree_new": "75189308c09b7ce83687a96777d4ebd1fe5b34f0",
+  "push_rejected_returncode": 1,
+  "push_rejected_stderr": "To /tmp/git-bench-tiny-213crypv/origin.git\n ! [rejected]        main -> main (non-fast-forward)\nerror: failed to push some refs to '/tmp/git-bench-tiny-213crypv/origin.git'\nhint: Updates were rejected because the tip of your current branch is behind\nhint: its remote counterpart. If you want to integrate the remote changes,\nhint: use 'git pull' before pushing again.\nhint: See the 'Note about fast-forwards' in 'git push --help' for details.",
+  "force_push_head_on_origin": true
+ },
+ "branch_files": {
+  "HEAD": {
+   "content": "ref: refs/heads/main\n",
+   "bytes": 21
+  },
+  "refs/heads/main": {
+   "content": "1d3a2671f2bf4c6053db70a9a38e3dae9e3da433\n",
+   "bytes": 41
+  },
+  "short": "1d3a267",
+  "full": "1d3a2671f2bf4c6053db70a9a38e3dae9e3da433"
+ }
+}
