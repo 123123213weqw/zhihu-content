@@ -1,11 +1,11 @@
 ---
 title: 学习率:一步走多远。一个 1e-4 清零代码能力,放大 50 倍也没让一扇门学会看题
 topics: []
-status: draft
-url:
-id:
+status: published
+url: https://zhuanlan.zhihu.com/p/2110855941553919652
+id: 2110855941553919652
 created: 2026-11-30
-published:
+published: 2026-11-30
 tags: [training, learning-rate, optimizer, llm, experiment]
 ---
 
