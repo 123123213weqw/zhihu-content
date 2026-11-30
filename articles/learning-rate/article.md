@@ -185,7 +185,37 @@ LLaMA 2 从 7B 到 70B,学习率减半。OLMo 2 从 7B 到 13B,学习率乘 3。
 
 一句话:工业界不在全尺寸上扫网格。先把迁移关系或者缩放律做出来,再做少量验证。
 
-## 十一、面试里会问的
+## 十一、这些数是怎么探出来的
+
+上一节的表是结果。过程有三种,公开的痕迹很不一样。
+
+| 做法 | 谁公开过 | 探的是什么 | 主要代价 |
+|---|---|---|---|
+| 反应式 | OPT, BLOOM | 训练中盯损失,出事就降学习率、回滚 | 重启和人工 |
+| 小模型迁移 | Cerebras-GPT (μP) | 40M 上扫一次,同值搬到 2.7B | 一次小扫 |
+| 大网格加拟合 | Chinchilla | 400 多个 run,每个尺寸 4 个 token 预算 | 算力 |
+
+反应式那条,OPT 的 logbook 是最好的 trace。
+
+175B 的学习率 1.2e-4,125M 是 6.0e-4,配方大体沿用 GPT-3 那一套,不是扫出来的。真正花时间的是救:损失发散就降学习率、从更早的检查点重启,两个月里至少 35 次手动重启;梯度裁剪从 1.0 降到 0.3,稳定性才起来。
+
+BLOOM 的记录类似。176B 用 6e-5,375M token 的 warmup,余弦计划铺了 410B token,实际只训了 366B,衰减根本没走完。104B 的早期 run 在 fp16 下出过不可逆的发散,换 bf16 才解决。全程只有一次 loss spike,自己恢复了。
+
+小模型迁移那条,Cerebras-GPT 写得最清楚:先在 40M 的 μP 模型上调,再把同一套学习率用到 2.7B,所有规模共用一个值。
+
+好处是方差小。μP 的损失偏离缩放律只有 0.04% 的标准差,标准参数化是 0.66%,差 16 倍。
+
+大网格那条是 Chinchilla:400 多个模型,每个参数量下训 4 个,学习率在训练中降 10 倍,覆盖 16 倍范围的 token 预算。
+
+他们的学习率也不是扫出来的:两个值,小模型 2e-4,大模型 1.25e-4。关键是让余弦周期对上 token 数,周期超出训练步数 25% 以上,效果明显变差。
+
+三条路指向同一件事:没有人靠一次全尺寸网格。反应式靠监控和回滚,迁移靠代理规模,大网格靠把学习率和调度长度绑在一起,少一个自由维度。
+
+这解释了上一节那个现象:OLMo 2 从 7B 到 13B 反而把学习率调大。配方是跟着数据、批和 token 数一起试出来的,不是从模型大小推出来的。
+
+BLOOM 还留了一句提醒:6.7B 以上有相变,1.3B 上做的消融不敢假设能外推。代理规模的结论,到某个点会失效。
+
+## 十二、面试里会问的
 
 **1. 学习率的上限是 2/L。这条界线在真实训练里长什么样?**
 
@@ -221,7 +251,7 @@ LLaMA 2 从 7B 到 70B,学习率减半。OLMo 2 从 7B 到 13B,学习率乘 3。
 
 前两种省的是扫描成本,第三种省的是推理成本。共同点是都不在全尺寸上扫网格。
 
-## 十二、哪些是实测,哪些是推算
+## 十三、哪些是实测,哪些是推算
 
 实测来自 gated-loops 仓库的原始 jsonl:门的取值序列,和 Qwen3-1.7B 两组微调的验证损失。抽取脚本是 `extract.py`,只搬运和取均值。
 
@@ -229,11 +259,13 @@ HumanEval 那组数来自仓库 README 的记录,评测脚本是 `eval_code.py`,
 
 业界配方来自各自的技术报告,一条一条抄进 `bench/industry.json`,每条带出处。原文没写的格子留空,不补。
 
+探索过程那一节,数也都是原文的:OPT 的 35 次手动重启、裁剪从 1.0 到 0.3、175B 与 125M 的学习率;BLOOM 的 6e-5、375M warmup、410B 计划对 366B 实际;Chinchilla 的 400 多个模型、每个尺寸 4 个 run、余弦周期超出 25% 变差;Cerebras-GPT 的 40M 到 2.7B、0.04% 对 0.66%。
+
 论文的数:线性缩放和 warmup 取自 Goyal 等 2017,梯度噪声尺度和最大有用批取自 McCandlish 等 2018,2/η 那条取自 Cohen 等 2021。
 
 推算的数有五个。二次型四条轨迹,是 θ ← (1 − ηL)θ 迭代出来的。164 题乘 0.622 得 102,是那组数隐含的通过题数。50 倍学习率每步挪的幅度是 1 倍时的 23.5 倍,是两个每步变化量相除。峰值学习率跨模型差 167 倍,是 1e-2 除以 6e-5。OLMo 2 那两行的批大小,是序列数乘 4096 换算的。
 
-## 十三、总结
+## 十四、总结
 
 **1. 学习率只改步长。** 方向归梯度,距离归它。
 
@@ -249,6 +281,8 @@ HumanEval 那组数来自仓库 README 的记录,评测脚本是 `eval_code.py`,
 
 **7. 业界不在全尺寸上扫网格。** 公开配方里学习率跨 167 倍,先按优化器分簇,再用迁移或缩放律定值。
 
+**8. 参数是探出来的,不是扫出来的。** 反应式靠监控和回滚,迁移靠代理规模,大网格靠把学习率绑在调度长度上。
+
 如果这个系列对你有用,点个赞或关注专栏,更新会持续。
 
 ---
@@ -260,5 +294,7 @@ HumanEval 那组数来自仓库 README 的记录,评测脚本是 `eval_code.py`,
 *业界配方: Brown 等, Language Models are Few-Shot Learners, arXiv 2005.14165 (Table 2.1); Raffel 等, Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer, arXiv 1910.10683 (3.1.2); Chowdhery 等, PaLM: Scaling Language Modeling with Pathways, arXiv 2204.02311 (第 5 节); Touvron 等, Llama 2: Open Foundation and Fine-Tuned Chat Models, arXiv 2307.09288 (2.2 和 Table 1); DeepSeek-AI, DeepSeek-V3 Technical Report, arXiv 2412.19437 (4.2); OLMo 2 团队, 2 OLMo 2 Furious, arXiv 2501.00656 (2.3 和 Table 4); Qwen 团队, Qwen3 Technical Report, arXiv 2505.09388。*
 
 *方法: Yang 等, Tensor Programs V: Tuning Large Neural Networks via Zero-Shot Hyperparameter Transfer, arXiv 2203.03466; Jaderberg 等, Population Based Training of Neural Networks, arXiv 1711.09846。*
+
+*探索过程: Zhang 等, OPT: Open Pre-trained Transformer Language Models, arXiv 2205.01068 (2.5 节与 logbook); BigScience Workshop, BLOOM: A 176B-Parameter Open-Access Multilingual Language Model, arXiv 2211.05100 (3.4.5 和 3.5 节); Hoffmann 等, Training Compute-Optimal Large Language Models, arXiv 2203.15556 (3.1 节); Dey 等, Cerebras-GPT: Open Compute-Optimal Language Models Trained on the Cerebras Wafer-Scale Cluster, arXiv 2304.03208。*
 
 *推算的过程在 `calc.py` 里, 结果在 `bench/calc_summary.json`; 原始序列由 `extract.py` 抽到 `bench/raw.json`, 业界配方在 `bench/industry.json`。文中数字截至 2026 年 11 月 30 日。*
