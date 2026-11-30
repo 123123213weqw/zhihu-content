@@ -408,5 +408,127 @@
    "small": "SmolLM-135M",
    "large": "Qwen3-1.7B"
   }
+ },
+ "industry": {
+  "rows": [
+   {
+    "model": "GPT-3 175B",
+    "params_b": 175,
+    "optimizer": "Adam",
+    "group": "adam",
+    "lr": 6e-05,
+    "warmup": null,
+    "decay": null,
+    "batch_tokens": 3200000,
+    "clip": null,
+    "source": "Brown et al. 2020, Table 2.1 最后一行的 0.6e-4 和 3.2M"
+   },
+   {
+    "model": "T5-11B",
+    "params_b": 11,
+    "optimizer": "AdaFactor",
+    "group": "adafactor",
+    "lr": 0.01,
+    "warmup": "1e4 步常数",
+    "decay": "1/sqrt(k)",
+    "batch_tokens": 65536,
+    "clip": null,
+    "source": "Raffel et al. 2020, 3.1.2: constant 0.01 for the first 10^4 steps, then inverse square root"
+   },
+   {
+    "model": "PaLM 540B",
+    "params_b": 540,
+    "optimizer": "Adafactor",
+    "group": "adafactor",
+    "lr": 0.01,
+    "warmup": "1e4 步常数",
+    "decay": "1/sqrt(k)",
+    "batch_tokens": 1000000,
+    "clip": 1.0,
+    "source": "Chowdhery et al. 2022, 5: Adafactor learning rate of 1e-2 for the first 10,000 steps, then 1/sqrt(k); batch 512 -> 2048 (1M -> 4M tokens); beta2 = 1 - k^-0.8; clip 1.0"
+   },
+   {
+    "model": "LLaMA 2 7B",
+    "params_b": 7,
+    "optimizer": "AdamW",
+    "group": "adam",
+    "lr": 0.0003,
+    "warmup": "2000 步",
+    "decay": "余弦到峰值的 10%",
+    "batch_tokens": 4000000,
+    "clip": 1.0,
+    "source": "Touvron et al. 2023, 2.2 和 Table 1: beta1 0.9, beta2 0.95, eps 1e-5, weight decay 0.1, cosine with warmup of 2000 steps decaied to 10%, global batch 4M tokens"
+   },
+   {
+    "model": "LLaMA 2 70B",
+    "params_b": 70,
+    "optimizer": "AdamW",
+    "group": "adam",
+    "lr": 0.00015,
+    "warmup": "2000 步",
+    "decay": "余弦到峰值的 10%",
+    "batch_tokens": 4000000,
+    "clip": 1.0,
+    "source": "同上, Table 1: 34B 和 70B 的 LR 是 1.5e-4"
+   },
+   {
+    "model": "OLMo 2 7B",
+    "params_b": 7,
+    "optimizer": "AdamW",
+    "group": "adam",
+    "lr": 0.0003,
+    "warmup": "2000 步",
+    "decay": "余弦到峰值的 10%",
+    "batch_tokens": 4194304,
+    "clip": 1.0,
+    "source": "OLMo 2, Table 4: 3.0e-4, warmup 2000, clip 1.0; 2.3: cosine to 10% after 5T tokens; 批大小 1024 条序列乘 4096 token (换算值)"
+   },
+   {
+    "model": "OLMo 2 13B",
+    "params_b": 13,
+    "optimizer": "AdamW",
+    "group": "adam",
+    "lr": 0.0009,
+    "warmup": "2000 步",
+    "decay": "余弦到峰值的 10%",
+    "batch_tokens": 8388608,
+    "clip": 1.0,
+    "source": "同上, Table 4: 9.0e-4; 批大小 2048 条序列乘 4096 token (换算值)"
+   },
+   {
+    "model": "DeepSeek-V3 671B",
+    "params_b": 671,
+    "optimizer": "AdamW",
+    "group": "adam",
+    "lr": 0.00022,
+    "warmup": "2k 步",
+    "decay": "先常数到 10T token, 再余弦到 2.2e-5",
+    "batch_tokens": null,
+    "clip": 1.0,
+    "source": "DeepSeek-V3, 4.2: AdamW, beta1 0.9, beta2 0.95, weight decay 0.1, peak 2.2e-4, warmup 2K steps, cosine to 2.2e-5 in 4.3T tokens, batch 3072 -> 15360, clip 1.0"
+   }
+  ],
+  "lr_min": 6e-05,
+  "lr_max": 0.01,
+  "lr_span": 166.7,
+  "adam_min": 6e-05,
+  "adam_max": 0.0009,
+  "adam_span": 15.0,
+  "adafactor": [
+   0.01
+  ],
+  "adam_over_adafactor": 0.09,
+  "llama2_70b_over_7b": 0.5,
+  "olmo2_13b_over_7b": 3.0,
+  "batch_span": 128.0,
+  "method": {
+   "gpt3_noise_scale": "We measure the gradient noise scale during training and use it to guide our choice of batch size",
+   "gpt3_larger_smaller_lr": "larger models can typically use a larger batch size, but require a smaller learning rate",
+   "qwen3_scaling_law": "we develop scaling laws for optimal hyper-parameters (e.g., learning rate scheduler, and batch size) predictions",
+   "qwen3_set": "set the predicted optimal learning rate and batch size strategy for each dense or MoE model",
+   "mup": "many optimal HPs remain stable even as model size changes",
+   "mup_cost": "only 7% of total pretraining cost",
+   "pbt": "PBT discovers a schedule of hyperparameter settings rather than following the generally sub-optimal strategy of trying to find a single fixed set"
+  }
  }
 }

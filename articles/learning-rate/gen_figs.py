@@ -150,7 +150,50 @@ def fig3_loss():
     save(fig, "fig3_loss.png")
 
 
+# ---------------------------------------------------------------------------------------------- fig4
+def fig4_industry():
+    rows = C["industry"]["rows"]
+    fig, ax = plt.subplots(figsize=(7.0, 3.6))
+    ax.axhspan(4e-5, 1.2e-3, color="#eef5fb", zorder=0)
+    ax.axhspan(5.5e-3, 1.6e-2, color="#fdf1ec", zorder=0)
+    ax.text(5.6, 1.4e-2, "Adafactor / AdaFactor", fontsize=7.4, color=ORANGE, va="top", ha="left")
+    ax.text(5.6, 4.4e-5, "Adam / AdamW", fontsize=7.4, color=BLUE, va="bottom", ha="left")
+    marks = {"adam": ("o", BLUE, "Adam / AdamW"), "adafactor": ("s", ORANGE, "Adafactor")}
+    # 每个点的标注位置, 和需要换行的文字; 两个 7B 点重合, 合成一个标签
+    layout = {
+        "GPT-3 175B": (0.72, 1.35, "GPT-3 175B"),
+        "LLaMA 2 7B": (0.80, 0.62, "LLaMA 2 7B\nOLMo 2 7B"),
+        "OLMo 2 7B": (1.0, 0.62, ""),
+        "OLMo 2 13B": (1.0, 1.28, "OLMo 2 13B"),
+        "LLaMA 2 70B": (1.0, 1.28, "LLaMA 2 70B"),
+        "DeepSeek-V3 671B": (0.72, 0.78, "DeepSeek-V3 671B"),
+        "T5-11B": (1.0, 0.72, "T5-11B"),
+        "PaLM 540B": (0.62, 1.02, "PaLM 540B"),
+    }
+    for r in rows:
+        m, col, _ = marks[r["group"]]
+        ax.plot([r["params_b"]], [r["lr"]], marker=m, ms=6, color=col, ls="none")
+        dx, dy, text = layout.get(r["model"], (1.0, 1.1, r["model"]))
+        if text:
+            ax.text(r["params_b"] * dx, r["lr"] * dy, text, fontsize=6.4, color=DARK, linespacing=1.25)
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xlim(5, 1100)
+    ax.set_ylim(3.5e-5, 2e-2)
+    ax.set_xlabel(r"参数量 (十亿, 对数轴)", fontsize=8.2)
+    ax.set_ylabel(r"峰值学习率 (对数轴)", fontsize=8.2)
+    ax.tick_params(labelsize=7.2)
+    ax.set_title("公开配方:峰值学习率按优化器分两簇,不按模型大小", fontsize=9.6, pad=8)
+    ax.grid(color="#f0f0f0", lw=0.7)
+    clean(ax)
+    fig.text(0.5, -0.02, "同一优化器里也有一倍的差别:LLaMA 2 从 7B 到 70B 减半,OLMo 2 从 7B 到 13B 乘 3。",
+             ha="center", fontsize=6.6, color=GRAY)
+    fig.subplots_adjust(left=0.10, right=0.985, top=0.90, bottom=0.20)
+    save(fig, "fig4_industry.png")
+
+
 if __name__ == "__main__":
     fig1_quadratic()
     fig2_gates()
     fig3_loss()
+    fig4_industry()

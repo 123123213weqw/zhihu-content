@@ -147,7 +147,45 @@ Adam 和 Adafactor 每个参数除以自己的二阶矩估计,步长的量级就
 4. 训练中跑能力探针,只靠损失会漏。
 5. 记录时把学习率、批大小、优化器、精度、模型规模记在一起,换一样就重看。
 
-## 十、面试里会问的
+## 十、业界怎么调
+
+把公开的预训练配方摆在一起,峰值学习率从 6e-5 到 1e-2,差 167 倍。按优化器分组,就只剩两簇。
+
+![一张散点图,横轴是参数量十亿取对数,纵轴是峰值学习率取对数。图里有两条横带:下面一条浅蓝,标着 Adam 和 AdamW,学习率从 6e-5 到 9e-4;上面一条浅橙,标着 Adafactor,学习率都在 1e-2。蓝色圆点:LLaMA 2 7B 和 OLMo 2 7B 都在 3e-4,两个点重合;OLMo 2 13B 是 9e-4;LLaMA 2 70B 是 1.5e-4;DeepSeek-V3 671B 是 2.2e-4;GPT-3 175B 最低,6e-5。橙色方点:T5-11B 和 PaLM 540B 都在 1e-2](images/fig4_industry.png)
+
+| 模型 | 优化器 | 峰值学习率 | warmup | 衰减 | 批大小 |
+|---|---|---|---|---|---|
+| T5-11B | AdaFactor | 1e-2 | 1e4 步常数 | 1/sqrt(k) | 65,536 token |
+| PaLM 540B | Adafactor | 1e-2 | 1e4 步常数 | 1/sqrt(k) | 1M 到 4M token |
+| LLaMA 2 7B | AdamW | 3e-4 | 2000 步 | 余弦到 10% | 4M token |
+| LLaMA 2 70B | AdamW | 1.5e-4 | 2000 步 | 余弦到 10% | 4M token |
+| OLMo 2 7B | AdamW | 3e-4 | 2000 步 | 余弦到 10% | 4.19M token |
+| OLMo 2 13B | AdamW | 9e-4 | 2000 步 | 余弦到 10% | 8.39M token |
+| DeepSeek-V3 671B | AdamW | 2.2e-4 | 2k 步 | 常数到 10T token,再余弦到 2.2e-5 | 3072 到 15360 |
+
+三行是共性。
+
+warmup 都在 2000 到 1e4 步。后段都衰减,要么余弦到峰值的 10%,要么 1/sqrt(k)。梯度裁剪 1.0,这一条 LLaMA 2、PaLM、DeepSeek-V3、OLMo 2 都写了;β2 用 0.95 的是 LLaMA 2 和 DeepSeek-V3,PaLM 用 $1 - k^{-0.8}$。
+
+有一处不统一,值得单独记。
+
+LLaMA 2 从 7B 到 70B,学习率减半。OLMo 2 从 7B 到 13B,学习率乘 3。GPT-3 论文里那句 "larger models can typically use a larger batch size, but require a smaller learning rate" 是第一族的方向,OLMo 2 不按它走。
+
+所以"大模型用小学习率"不是定律,是配方的一部分,和数据、批大小、训练多少 token 一起定。
+
+那这些数怎么来的?公开的说法有三种。
+
+一是从小模型迁移。μP 的摘要说 "many optimal HPs remain stable even as model size changes",在 13M 的模型上调好搬到 6.7B,只花 "only 7% of total pretraining cost"。
+
+二是用缩放律预测。Qwen3 的技术报告说他们 "develop scaling laws for optimal hyper-parameters (e.g., learning rate scheduler, and batch size) predictions",然后给每个模型 "set the predicted optimal learning rate and batch size strategy"。
+
+三是用噪声尺度定批。GPT-3 的原话是 "We measure the gradient noise scale during training and use it to guide our choice of batch size"。
+
+还有一条是训练中改。PBT 让一组模型边训边变异,原话是 "PBT discovers a schedule of hyperparameter settings rather than following the generally sub-optimal strategy of trying to find a single fixed set"。
+
+一句话:工业界不在全尺寸上扫网格。先把迁移关系或者缩放律做出来,再做少量验证。
+
+## 十一、面试里会问的
 
 **1. 学习率在更新里改的是什么?**
 
@@ -173,17 +211,23 @@ Adam 和 Adafactor 每个参数除以自己的二阶矩估计,步长的量级就
 
 答:说明问题不在步长。缩放门和块输出之间有规范自由,损失对它没有坡。同一个门加上价格就会动,改成旋转也学得动。不可辨识的参数,加大学习率只会让随机游走更快。
 
-## 十一、哪些是实测,哪些是推算
+**7. 大厂给一个新模型定学习率,走哪条路?**
+
+答:公开的说法有三种。μP 在小模型上调好再搬到大的,摘要说最优超参随规模保持稳定,成本只有 7%。Qwen3 用缩放律预测最优学习率调度和批大小。GPT-3 用梯度噪声尺度定批。共同点是 warmup 2000 到 1e4 步、后段衰减到峰值的 10% 或 1/sqrt(k)、梯度裁剪 1.0,不在全尺寸上扫网格。
+
+## 十二、哪些是实测,哪些是推算
 
 实测来自 gated-loops 仓库的原始 jsonl:门的取值序列,和 Qwen3-1.7B 两组微调的验证损失。抽取脚本是 `extract.py`,只搬运和取均值。
 
 HumanEval 那组数来自仓库 README 的记录,评测脚本是 `eval_code.py`,164 道题;原始评测文件没有入库,所以这一条只有仓库的记录作凭据。
 
+业界配方来自各自的技术报告,一条一条抄进 `bench/industry.json`,每条带出处。原文没写的格子留空,不补。
+
 论文的数:线性缩放和 warmup 取自 Goyal 等 2017,梯度噪声尺度和最大有用批取自 McCandlish 等 2018,2/η 那条取自 Cohen 等 2021。
 
-推算的数有三个。二次型四条轨迹,是 θ ← (1 − ηL)θ 迭代出来的。164 题乘 0.622 得 102,是那组数隐含的通过题数。50 倍学习率每步挪的幅度是 1 倍时的 23.5 倍,是两个每步变化量相除。
+推算的数有五个。二次型四条轨迹,是 θ ← (1 − ηL)θ 迭代出来的。164 题乘 0.622 得 102,是那组数隐含的通过题数。50 倍学习率每步挪的幅度是 1 倍时的 23.5 倍,是两个每步变化量相除。峰值学习率跨模型差 167 倍,是 1e-2 除以 6e-5。OLMo 2 那两行的批大小,是序列数乘 4096 换算的。
 
-## 十二、总结
+## 十三、总结
 
 **1. 学习率只改步长。** 方向归梯度,距离归它。
 
@@ -197,6 +241,8 @@ HumanEval 那组数来自仓库 README 的记录,评测脚本是 `eval_code.py`,
 
 **6. 学习率救不了不可辨识。** 没有坡的方向,再大的步子也只是随机游走。
 
+**7. 业界不在全尺寸上扫网格。** 公开配方里学习率跨 167 倍,先按优化器分簇,再用迁移或缩放律定值。
+
 如果这个系列对你有用,点个赞或关注专栏,更新会持续。
 
 ---
@@ -205,4 +251,8 @@ HumanEval 那组数来自仓库 README 的记录,评测脚本是 `eval_code.py`,
 
 *论文: Goyal, Dollár, Girshick 等, Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour, arXiv 1706.02677; McCandlish, Kaplan, Amodei, An Empirical Model of Large-Batch Training, arXiv 1812.06162; Cohen, Kaur, Li, Kolter, Talwalkar, Gradient Descent on Neural Networks Typically Occurs at the Edge of Stability, arXiv 2103.00065。*
 
-*推算的过程在 `calc.py` 里, 结果在 `bench/calc_summary.json`; 原始序列由 `extract.py` 抽到 `bench/raw.json`。文中数字截至 2026 年 11 月 30 日。*
+*业界配方: Brown 等, Language Models are Few-Shot Learners, arXiv 2005.14165 (Table 2.1); Raffel 等, Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer, arXiv 1910.10683 (3.1.2); Chowdhery 等, PaLM: Scaling Language Modeling with Pathways, arXiv 2204.02311 (第 5 节); Touvron 等, Llama 2: Open Foundation and Fine-Tuned Chat Models, arXiv 2307.09288 (2.2 和 Table 1); DeepSeek-AI, DeepSeek-V3 Technical Report, arXiv 2412.19437 (4.2); OLMo 2 团队, 2 OLMo 2 Furious, arXiv 2501.00656 (2.3 和 Table 4); Qwen 团队, Qwen3 Technical Report, arXiv 2505.09388。*
+
+*方法: Yang 等, Tensor Programs V: Tuning Large Neural Networks via Zero-Shot Hyperparameter Transfer, arXiv 2203.03466; Jaderberg 等, Population Based Training of Neural Networks, arXiv 1711.09846。*
+
+*推算的过程在 `calc.py` 里, 结果在 `bench/calc_summary.json`; 原始序列由 `extract.py` 抽到 `bench/raw.json`, 业界配方在 `bench/industry.json`。文中数字截至 2026 年 11 月 30 日。*

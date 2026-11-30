@@ -86,6 +86,27 @@ out["misc"] = {
     "two_scales_same_lr": {"lr": 1e-4, "optim": "adafactor", "small": "SmolLM-135M", "large": "Qwen3-1.7B"},
 }
 
+# ---------------------------------------------------------------- 5. 公开配方: 跨模型差多少, 按优化器分簇
+# 【论文】 bench/industry.json, 每条带出处。峰值学习率取原文写的值
+I = json.load(open(os.path.join(HERE, "bench", "industry.json")))
+rows = I["rows"]
+lrs = [r["lr"] for r in rows]
+adam = [r["lr"] for r in rows if r["group"] == "adam"]
+ada = [r["lr"] for r in rows if r["group"] == "adafactor"]
+by = {r["model"]: r for r in rows}
+out["industry"] = {
+    "rows": rows,
+    "lr_min": min(lrs), "lr_max": max(lrs), "lr_span": round(max(lrs) / min(lrs), 1),
+    "adam_min": min(adam), "adam_max": max(adam), "adam_span": round(max(adam) / min(adam), 1),
+    "adafactor": sorted(set(ada)),
+    "adam_over_adafactor": round(max(adam) / max(ada), 2),
+    "llama2_70b_over_7b": round(by["LLaMA 2 70B"]["lr"] / by["LLaMA 2 7B"]["lr"], 2),
+    "olmo2_13b_over_7b": round(by["OLMo 2 13B"]["lr"] / by["OLMo 2 7B"]["lr"], 2),
+    "batch_span": round(max(r["batch_tokens"] for r in rows if r["batch_tokens"]) /
+                        min(r["batch_tokens"] for r in rows if r["batch_tokens"]), 1),
+    "method": I["method"],
+}
+
 json.dump(out, open(os.path.join(HERE, "bench", "calc_summary.json"), "w"), indent=1, ensure_ascii=False)
 for k, v in out.items():
     print(f"== {k}\n{json.dumps(v, ensure_ascii=False)}")
