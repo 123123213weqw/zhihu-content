@@ -1,0 +1,250 @@
+{
+ "deepseek": {
+  "rows": {
+   "Flash": [
+    {
+     "batch": 1,
+     "us": 56.5,
+     "tflops": 5,
+     "hbm_gbs": 1311,
+     "interconnect_gbs": 1,
+     "speedup": 1.96,
+     "threshold": 4096,
+     "legacy_us": 110.7,
+     "saved_us": 54.2
+    },
+    {
+     "batch": 512,
+     "us": 146.5,
+     "tflops": 1056,
+     "hbm_gbs": 3192,
+     "interconnect_gbs": 266,
+     "speedup": 1.73,
+     "threshold": 4096,
+     "legacy_us": 253.4,
+     "saved_us": 106.9,
+     "intensity": 3970.0,
+     "required_gbs": 257.8,
+     "intensity_ratio": 96.9,
+     "bw_headroom": 103.2
+    },
+    {
+     "batch": 8192,
+     "us": 1283.1,
+     "tflops": 1928,
+     "hbm_gbs": 998,
+     "interconnect_gbs": 499,
+     "speedup": 1.56,
+     "threshold": 4096,
+     "legacy_us": 2001.6,
+     "saved_us": 718.5,
+     "intensity": 3864.0,
+     "required_gbs": 470.7,
+     "intensity_ratio": 94.3,
+     "bw_headroom": 106.0
+    },
+    {
+     "batch": 32768,
+     "us": 4855.5,
+     "tflops": 2038,
+     "hbm_gbs": 794,
+     "interconnect_gbs": 529,
+     "speedup": 1.62,
+     "threshold": 4096,
+     "legacy_us": 7865.9,
+     "saved_us": 3010.4,
+     "intensity": 3853.0,
+     "required_gbs": 497.6,
+     "intensity_ratio": 94.1,
+     "bw_headroom": 106.3
+    }
+   ],
+   "Pro": [
+    {
+     "batch": 1,
+     "us": 108.1,
+     "tflops": 7,
+     "hbm_gbs": 1758,
+     "interconnect_gbs": 1,
+     "speedup": 1.61,
+     "threshold": 6144,
+     "legacy_us": 174.0,
+     "saved_us": 65.9
+    },
+    {
+     "batch": 512,
+     "us": 369.6,
+     "tflops": 1098,
+     "hbm_gbs": 4619,
+     "interconnect_gbs": 182,
+     "speedup": 1.54,
+     "threshold": 6144,
+     "legacy_us": 569.2,
+     "saved_us": 199.6,
+     "intensity": 6033.0,
+     "required_gbs": 178.7,
+     "intensity_ratio": 98.2,
+     "bw_headroom": 101.8
+    },
+    {
+     "batch": 8192,
+     "us": 2818.5,
+     "tflops": 2304,
+     "hbm_gbs": 1094,
+     "interconnect_gbs": 393,
+     "speedup": 1.5,
+     "threshold": 6144,
+     "legacy_us": 4227.8,
+     "saved_us": 1409.2,
+     "intensity": 5863.0,
+     "required_gbs": 375.0,
+     "intensity_ratio": 95.4,
+     "bw_headroom": 104.8
+    },
+    {
+     "batch": 32768,
+     "us": 10655.2,
+     "tflops": 2438,
+     "hbm_gbs": 692,
+     "interconnect_gbs": 417,
+     "speedup": 1.54,
+     "threshold": 6144,
+     "legacy_us": 16409.0,
+     "saved_us": 5753.8,
+     "intensity": 5847.0,
+     "required_gbs": 396.8,
+     "intensity_ratio": 95.2,
+     "bw_headroom": 105.1
+    }
+   ]
+  },
+  "threshold": {
+   "Flash": 4096,
+   "Pro": 6144
+  },
+  "shapes": {
+   "Flash": {
+    "experts": 256,
+    "topk": 6,
+    "hidden": 4096,
+    "intermediate": 2048
+   },
+   "Pro": {
+    "experts": 384,
+    "topk": 6,
+    "hidden": 7168,
+    "intermediate": 3072
+   }
+  },
+  "quotes": {
+   "fused": "we design and implement a single fused kernel for MoE modules that fully overlaps computation, communication, and memory access",
+   "pipeline": "we fuse communication and computation into a single pipelined kernel for communication-computation overlapping",
+   "oss": "We have open-sourced the CUDA-based mega-kernel implementation named MegaMoE",
+   "steady": "In steady state, computation of current wave, token transfer for the next wave, and result sending of completed experts all proceed concurrently",
+   "speedup": "it achieves 1.50~1.73x speedup for general inference workloads, and up to 1.96x for latency-sensitive scenarios",
+   "condition": "communication can be fully hidden when C/B <= V_comp/V_comm",
+   "flops_per_token_expert": "each token-expert pair needs 6hd FLOPs",
+   "bytes_per_token_expert": "only 3h bytes of communication (FP8 Dispatch + BF16 Combine)",
+   "simplified": "C/B <= 2d = 6144 FLOPs/Byte",
+   "six_one": "each GBps of interconnect bandwidth suffices to hide the communication for 6.1 TFLOP/s of compute"
+  }
+ },
+ "hbm_roundtrip": {
+  "batch": 512,
+  "bytes_per_boundary": 4194304,
+  "one_boundary_us": 2.5,
+  "boundaries": 4,
+  "total_us": 10.0,
+  "saved_us": 106.9,
+  "share_pct": 9.4,
+  "launch_saved_us": 8.4,
+  "launch_share_pct": 7.9,
+  "overlap_residual_us": 88.5,
+  "overlap_share_pct": 82.8
+ },
+ "hazy": {
+  "launches_per_forward": 112,
+  "launch_ms_stream": 0.235,
+  "launch_ms_graph": 0.146,
+  "stall_ms": 0.56,
+  "theoretical_ms": 0.741,
+  "measured_ms": 1.299,
+  "gap_ms": 0.558,
+  "waves": 4,
+  "wave_capacity": 592,
+  "idle_sms_last_wave": 80,
+  "wave_efficiency_pct": 86.5,
+  "bandwidth_gain_ratio": 1.56
+ },
+ "overlap": {
+  "upper_bound": 2.0,
+  "measured_min": 1.5,
+  "measured_max": 1.96
+ },
+ "others": {
+  "sglang": {
+   "source": "SGLang v0.5.23 release notes",
+   "flag": "--enable-nvidia-megakernel",
+   "decode_gain_gb300_pct": 44,
+   "decode_gain_mi350x_pct": 75,
+   "model": "DeepSeek-V4.1-Flash"
+  },
+  "trtllm": {
+   "source": "TensorRT-LLM perf-optimization casebook: mega-fuse-moe-deepgemm.md",
+   "backend": "MEGAMOE_DEEPGEMM",
+   "kernel": "deep_gemm.fp8_fp4_mega_moe",
+   "constraints": [
+    "sm == 100",
+    "quant W4A8_MXFP4_MXFP8; SwiGLU",
+    "moe_tp_size == 1 and cluster_size == 1",
+    "hidden_size % 128 == 0 and intermediate_size % 128 == 0"
+   ],
+   "parity": "output-equivalent to TRTLLMGenFusedMoE W4A8 by design"
+  },
+  "deepgemm": {
+   "source": "DeepGEMM README (main, pushed 2026-11-26)",
+   "requirements": [
+    "SM90 or SM100",
+    "CUDA 12.9+",
+    "PyTorch 2.3+ (Mega MoE 需要 >= 2.9)",
+    "CUTLASS 4.0+"
+   ],
+   "apis": [
+    "get_symm_buffer_for_mega_moe_inference",
+    "transform_weights_for_mega_moe_inference",
+    "fp8_fp4_mega_moe_inference"
+   ],
+   "mma_types": [
+    "fp8xfp4",
+    "fp8xfp8"
+   ],
+   "pr_note": "Only FP8 x FP4 MoE is supported (PR #304 原始限制)"
+  },
+  "critical": {
+   "source": "Understanding GPU Megakernels: Why Residency Can Mislead, arXiv 2611.00495, 2026-10-31",
+   "pdl_decode_gain_pct": 5.7,
+   "claim": "CTA residency can misrepresent opportunities for useful overlap in both directions"
+  },
+  "flashmoe": {
+   "source": "arXiv 2506.04667",
+   "speedup_util": 9,
+   "latency": 6,
+   "throughput": 5.7
+  },
+  "mpk": {
+   "source": "arXiv 2512.22219, OSDI 2026",
+   "latency": 1.7
+  },
+  "amk": {
+   "source": "arXiv 2606.09682",
+   "validated_schedules": 7160,
+   "real_lowerings": 360,
+   "models": 10
+  },
+  "hazy_speedups": {
+   "speedup_vllm_h100": 2.5,
+   "speedup_sglang_h100": 1.5,
+   "speedup_vllm_b200": 3.5
+  }
+ }
+}
