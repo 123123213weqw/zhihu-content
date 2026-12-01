@@ -1,12 +1,13 @@
 ---
 title: Megakernel:把一次 decode 收进一个 kernel。DeepSeek 的 Mega MoE,1.96 倍的账怎么算
 topics: []
-status: draft
-url:
-id:
+status: published
+url: https://zhuanlan.zhihu.com/p/2111178690939839497
+id: 2111178690939839497
 created: 2026-12-01
-published:
+published: 2026-12-01
 tags: [megakernel, deepseek, moe, cuda, inference, kernel-fusion]
+column: c_2105626406768199400
 ---
 
 DeepSeek-V4 的技术报告里有一句话:"we design and implement a single fused kernel for MoE modules that fully overlaps computation, communication, and memory access"。
