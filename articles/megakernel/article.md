@@ -179,7 +179,56 @@ deep_gemm.fp8_fp4_mega_moe_inference(y, l1, l2, buffer)
 
 自己写这类 kernel,最难的不是性能,是死锁。AutoMegaKernel 那篇的做法值得抄:把调度写成中间表示,发射前做静态检查,7160 条对抗性的调度零误收,360 条真实 lowering 全过。
 
-## 七、什么时候不该用
+## 七、怎么分析一个 megakernel 的性能
+
+分五步。前两步看时间线,第三步拆账,第四步看上限,第五步做消融。
+
+**第一步,数气泡。** 用 Nsight Systems 抓时间线,数一次前向有多少个 kernel,量相邻 kernel 之间的间隔,量每个 kernel 末尾的尾巴。间隔接近 2 微秒,说明发射没被藏住;尾波里 SM 空着,说明块数不是 SM 数的整数倍。
+
+气泡占比这样算:
+
+$$f_{\text{bubble}} = \frac{T_{\text{measured}} - T_{\text{ideal}}}{T_{\text{measured}}}$$
+
+Hazy 那组数代进去,1.299 毫秒对 0.741 毫秒,气泡占 43%。再跑一次 CUDA Graph,间隔应该从 2.1 降到 1.3 微秒左右,剩下的就是图也压不掉的部分。
+
+**第二步,算尾波效率。** 设一个 kernel 有 $W$ 个线程块,机器同时最多放 $W_{\max}$ 个:
+
+$$\eta_w = \frac{W}{\lceil W / W_{\max} \rceil \cdot W_{\max}}$$
+
+512 个块、148 个 SM,四波,容量 592,效率 86.5%。每多一个 kernel 就多一次这样的尾波,叠起来就是时间线上的锯齿。
+
+**第三步,拆账。** 把融合前后的时间差分成发射、显存、重叠三份。发射是边界数乘单次成本,显存是边界数乘 $2S/\beta$,剩下归重叠。Flash 在 batch 512 那一行,106.9 微秒拆成 8.4、10.0、88.5。
+
+要更细,就把 compute-only 和 comm-only 各跑一遍,拿到 $a$ 和 $b$,再定义重叠效率:
+
+$$\eta_o = \frac{a + b - T}{\min(a, b)}$$
+
+完全重叠时是 1,串行时是 0。这个数比加速比更能说明实现质量,因为它把"活多活少"约掉了。
+
+**第四步,看上限。** Roofline 给的是下界,一条 kernel 不可能低于
+
+$$T \ge \max\left(\frac{V_{\text{comp}}}{C_{\text{peak}}}, \frac{V_{\text{comm}}}{B_{\text{peak}}}\right)$$
+
+横轴是算术强度,$V_{\text{comp}}/V_{\text{comm}}$,纵轴是可达算力,脊线在 $C_{\text{peak}}/B_{\text{peak}}$。DeepSeek 的 2d 门槛就是这条脊线在 MoE 上的具体值。
+
+**第五步,消融。** 换 batch,看收益是否按模型移动;关掉 PDL,看差多少;换并行度,看带宽还够不够。收益不按模型走,说明测到的不是你以为的那一笔。
+
+工具和判据:
+
+| 看什么 | 用什么 | 判据 |
+|---|---|---|
+| 气泡 | Nsight Systems 时间线 | 间隔接近 2 µs,说明发射没藏住 |
+| 尾波 | 块数除以 SM 数 | 尾波利用率低于 90% 就有浪费 |
+| 访存 | Nsight Compute 的 Memory Throughput | 接近峰值说明带宽受限 |
+| 算力 | Compute (SM) Throughput | 接近峰值说明计算受限 |
+| 停顿 | Warp State Statistics | long scoreboard 多,说明在等显存 |
+| 重叠 | 分开跑 compute 和 comm | 时间接近两者的最大值,说明重叠好 |
+
+![两张图。左边是瀑布图,Flash 在 batch 512 融合后省下的 106.9 微秒拆成三份:发射 8.4、显存往返 10.0、重叠 88.5,三根柱子依次叠上去,右侧一根灰柱是合计 106.9。右边是折线图,横轴是每个 rank 的 token 数取对数,纵轴是融合抹掉的时间占比,等于 1 减加速比的倒数:Flash 从 49% 降到 36% 再回到 38%,Pro 从 38% 降到 33% 再回到 35%](images/fig4_attribution.png)
+
+这些判据都要在同一精度、同一 batch、同一拓扑下比。跨配置比出来的数,归因会错。
+
+## 八、什么时候不该用
 
 大 batch 下收益收窄。1.5 倍还是正的,但如果你的 kernel 本来就没有通信、也不缺发射开销,融合的空间就小。
 
@@ -189,7 +238,7 @@ deep_gemm.fp8_fp4_mega_moe_inference(y, l1, l2, buffer)
 
 还有维护成本。单核里出错,没有 kernel 边界可以下断点;形状、专家数、并行度一变,调度就得重排。TensorRT-LLM 那四条约束,就是这些代价的明码。
 
-## 八、一张决策表
+## 九、一张决策表
 
 | 你的情况 | 用什么 |
 |---|---|
@@ -199,7 +248,7 @@ deep_gemm.fp8_fp4_mega_moe_inference(y, l1, l2, buffer)
 | 形状和专家数经常变 | 用支持动态的编译方案,别手写死 |
 | 多机跨节点 | 单核方案也有,复杂度上一个台阶 |
 
-## 九、面试里会问的
+## 十、面试里会问的
 
 **1. megakernel 省的是哪三笔钱?**
 
@@ -221,7 +270,11 @@ deep_gemm.fp8_fp4_mega_moe_inference(y, l1, l2, buffer)
 
 答:瓶颈资源没有空闲的时候。为通信预留 SM 会挤掉计算波次,重叠的收益被抵消;形状或并行度一变,调度失效;单核里的死锁和竞态也比多核难查。有论文把成熟的 megakernel 重建成 PDL 版本,decode 只快 5.7%,就是这个原因。
 
-## 十、哪些是实测,哪些是推算
+**6. 拿到一个融合 kernel,你怎么判断它快在哪里?**
+
+答:先量再拆。Nsight Systems 数 gap 和尾巴,算出气泡和尾波效率;再把融合前后的差拆成发射、显存、重叠三份,用 compute-only 和 comm-only 两个版本算重叠效率;最后拿 roofline 对上限,看算术强度离脊线多远。四步都对上,才敢说收益来自哪里。
+
+## 十一、哪些是实测,哪些是推算
 
 实测来自原始表:DeepGEMM PR #316 的八行基准,Hazy 博客的发射成本和带宽,Hazy 的 78% 带宽利用率,SGLang 的 44% 和 75%,TensorRT-LLM 的四条约束。
 
@@ -231,9 +284,11 @@ DeepSeek 的式子、原话和门槛,取自 V4 技术报告第 3 章:6hd FLOP、
 
 还有一个假设要说明:显存往返那笔按四个融合边界估,每个边界写一次读一次。算出来 10 微秒,只占该行节省的 9.4%,所以这个假设松一点不影响结论。
 
+分析那一节里,气泡 43% 是 1 减 0.741 除以 1.299;尾波效率 86.5% 是 512 除以 592;图 4 右边那条曲线是 1 减加速比的倒数。这三项都是推算。
+
 batch 1 那两行的互连带宽是 1 GB/s,显然是四舍五入,不参与强度和 headroom 的计算。
 
-## 十一、总结
+## 十二、总结
 
 **1. megakernel 是时代的产物。** 低延迟 decode 里,时间花在等,不花在算。
 
@@ -256,5 +311,7 @@ batch 1 那两行的互连带宽是 1 GB/s,显然是四舍五入,不参与强度
 *接入: TensorRT-LLM 的 perf-optimization casebook, `kernel-and-fusion/mega-fuse-moe-deepgemm.md` (MEGAMOE_DEEPGEMM 的四条约束与回退); SGLang v0.5.23 发布说明 (`--enable-nvidia-megakernel`)。*
 
 *背景与对照: Hazy Research, Look Ma, No Bubbles! Designing a Low-Latency Megakernel for Llama-1B, 2025-05-27; Understanding GPU Megakernels: Why Residency Can Mislead, arXiv 2611.00495; Event Tensor, arXiv 2604.13327; MPK, arXiv 2512.22219 (OSDI 2026); FlashMoE, arXiv 2506.04667; AutoMegaKernel, arXiv 2606.09682。*
+
+*性能分析方法: Williams, Waterman, Patterson, Roofline: An Insightful Visual Performance Model for Multicore Architectures, Communications of the ACM, 52(4), 2009; Amdahl, Validity of the Single Processor Approach to Achieving Large Scale Computing Capabilities, AFIPS 1967; NVIDIA Nsight Compute 文档 (Speed of Light, Memory Workload Analysis, Warp State Statistics) 与 Nsight Systems 文档; CUDA C Programming Guide 的 Programmatic Dependent Launch 一节。*
 
 *推算的过程在 `calc.py` 里, 结果在 `bench/calc_summary.json`; 原始数字在 `bench/megakernel.json`。文中数字截至 2026 年 12 月 1 日。*

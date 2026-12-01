@@ -11,7 +11,8 @@
      "speedup": 1.96,
      "threshold": 4096,
      "legacy_us": 110.7,
-     "saved_us": 54.2
+     "saved_us": 54.2,
+     "saved_fraction_pct": 49.0
     },
     {
      "batch": 512,
@@ -23,6 +24,7 @@
      "threshold": 4096,
      "legacy_us": 253.4,
      "saved_us": 106.9,
+     "saved_fraction_pct": 42.2,
      "intensity": 3970.0,
      "required_gbs": 257.8,
      "intensity_ratio": 96.9,
@@ -38,6 +40,7 @@
      "threshold": 4096,
      "legacy_us": 2001.6,
      "saved_us": 718.5,
+     "saved_fraction_pct": 35.9,
      "intensity": 3864.0,
      "required_gbs": 470.7,
      "intensity_ratio": 94.3,
@@ -53,6 +56,7 @@
      "threshold": 4096,
      "legacy_us": 7865.9,
      "saved_us": 3010.4,
+     "saved_fraction_pct": 38.3,
      "intensity": 3853.0,
      "required_gbs": 497.6,
      "intensity_ratio": 94.1,
@@ -69,7 +73,8 @@
      "speedup": 1.61,
      "threshold": 6144,
      "legacy_us": 174.0,
-     "saved_us": 65.9
+     "saved_us": 65.9,
+     "saved_fraction_pct": 37.9
     },
     {
      "batch": 512,
@@ -81,6 +86,7 @@
      "threshold": 6144,
      "legacy_us": 569.2,
      "saved_us": 199.6,
+     "saved_fraction_pct": 35.1,
      "intensity": 6033.0,
      "required_gbs": 178.7,
      "intensity_ratio": 98.2,
@@ -96,6 +102,7 @@
      "threshold": 6144,
      "legacy_us": 4227.8,
      "saved_us": 1409.2,
+     "saved_fraction_pct": 33.3,
      "intensity": 5863.0,
      "required_gbs": 375.0,
      "intensity_ratio": 95.4,
@@ -111,6 +118,7 @@
      "threshold": 6144,
      "legacy_us": 16409.0,
      "saved_us": 5753.8,
+     "saved_fraction_pct": 35.1,
      "intensity": 5847.0,
      "required_gbs": 396.8,
      "intensity_ratio": 95.2,
@@ -174,7 +182,8 @@
   "wave_capacity": 592,
   "idle_sms_last_wave": 80,
   "wave_efficiency_pct": 86.5,
-  "bandwidth_gain_ratio": 1.56
+  "bandwidth_gain_ratio": 1.56,
+  "bubble_pct": 43.0
  },
  "overlap": {
   "upper_bound": 2.0,

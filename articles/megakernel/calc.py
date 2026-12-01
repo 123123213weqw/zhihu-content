@@ -28,7 +28,8 @@ for model, rs in M["deepseek"]["bench_ep8"].items():
     rs2 = []
     for r in rs:
         legacy = r["us"] * r["speedup"]
-        item = dict(r, threshold=th, legacy_us=round(legacy, 1), saved_us=round(legacy - r["us"], 1))
+        item = dict(r, threshold=th, legacy_us=round(legacy, 1), saved_us=round(legacy - r["us"], 1),
+                    saved_fraction_pct=round((1 - 1 / r["speedup"]) * 100, 1))
         if r["batch"] > 1:                      # batch=1 时互连只有 1 GB/s, 是四舍五入, 不参与强度计算
             item["intensity"] = round(r["tflops"] * 1000 / r["interconnect_gbs"], 0)
             item["required_gbs"] = round(r["tflops"] * 1000 / th, 1)
@@ -73,6 +74,7 @@ out["hazy"] = {
     "idle_sms_last_wave": wave * HZ["sms_example"] - HZ["blocks_example"],
     "wave_efficiency_pct": round(HZ["blocks_example"] / (wave * HZ["sms_example"]) * 100, 1),
     "bandwidth_gain_ratio": round(HZ["bandwidth_mega_pct"] / HZ["bandwidth_baseline_pct"], 2),
+    "bubble_pct": round((1 - theo_ms / real_ms) * 100, 1),
 }
 
 # ---------------------------------------------------------------- 3. 重叠的上界和实测位置

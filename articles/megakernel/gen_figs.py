@@ -158,7 +158,62 @@ def fig3_headroom():
     save(fig, "fig3_headroom.png")
 
 
+
+
+# ---------------------------------------------------------------------------------------------- fig4
+def fig4_attribution():
+    h = C["hbm_roundtrip"]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 3.3), gridspec_kw={"width_ratios": [1, 1.25]})
+    parts = [("发射", h["launch_saved_us"], GRAY), ("显存往返", h["total_us"], ORANGE),
+             ("重叠", h["overlap_residual_us"], GREEN)]
+    bottom = 0
+    xs = [0]
+    for name, v, col in parts:
+        a.bar(xs, v, bottom=bottom, width=0.5, color=col)
+        a.text(0.34, bottom + v / 2, f"{name} {v:.1f}", va="center", ha="left", fontsize=7.2, color=DARK)
+        bottom += v
+    a.bar([0.62], [h["saved_us"]], width=0.22, color="#c9c9c9")
+    a.text(0.62, h["saved_us"] + 2, f"{h['saved_us']:.1f} µs", ha="center", va="bottom", fontsize=7.2, color=DARK)
+    a.text(0.62, -6, "合计", ha="center", va="top", fontsize=6.8, color=GRAY)
+    a.set_xlim(-0.5, 0.85)
+    a.set_ylim(0, 122)
+    a.set_xticks([])
+    a.set_ylabel("省下的时间 (µs)", fontsize=8.0)
+    a.tick_params(axis="y", labelsize=7.0)
+    a.set_title("Flash, batch 512:省下的 106.9 微秒怎么分", fontsize=8.8, pad=6)
+    a.grid(axis="y", color="#eeeeee", lw=0.7)
+    for s in ("top", "right"):
+        a.spines[s].set_visible(False)
+
+    for model, col, mk in (("Flash", BLUE, "o"), ("Pro", GREEN, "s")):
+        rs = C["deepseek"]["rows"][model]
+        xs2 = [r["batch"] for r in rs]
+        ys2 = [r["saved_fraction_pct"] for r in rs]
+        b.plot(xs2, ys2, marker=mk, ms=5, lw=1.5, color=col, label=f"V4-{model}")
+        for x, y in zip(xs2, ys2):
+            if x == 1:
+                b.text(x * 1.25, y + 0.6, f"{y:.0f}%", ha="left", va="bottom", fontsize=6.6, color=col)
+            else:
+                b.text(x, y + 0.8, f"{y:.0f}%", ha="center", va="bottom", fontsize=6.6, color=col)
+    b.set_xscale("log")
+    b.set_xlim(0.7, 60000)
+    b.set_ylim(30, 54)
+    b.set_xlabel("每个 rank 的 token 数 (对数轴)", fontsize=8.0)
+    b.set_ylabel("融合抹掉的时间占比 (%)", fontsize=8.0)
+    b.tick_params(labelsize=7.0)
+    b.set_title("这条曲线随 batch 变平, 就是固定开销被摊薄", fontsize=8.8, pad=6)
+    b.legend(fontsize=6.8, loc="upper right", handlelength=1.4)
+    b.grid(axis="y", color="#eeeeee", lw=0.7)
+    for s in ("top", "right"):
+        b.spines[s].set_visible(False)
+    fig.text(0.5, -0.03, "左图三项是推算: 发射按 4 次 x 2.1 微秒, 显存按 4 个边界 x 2S/β, 其余归于重叠。右图等于 1 减加速比的倒数。",
+             ha="center", fontsize=6.3, color=GRAY)
+    fig.tight_layout(w_pad=2.0)
+    save(fig, "fig4_attribution.png")
+
+
 if __name__ == "__main__":
     fig1_timeline()
     fig2_speedup()
     fig3_headroom()
+    fig4_attribution()
