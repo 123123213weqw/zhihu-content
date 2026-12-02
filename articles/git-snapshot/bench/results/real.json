@@ -1,64 +1,64 @@
 {
  "env": {
-  "git": "git version 2.43.0",
-  "date": "2026-11-29 16:46:46 +0800",
-  "cpu": "13th Gen Intel(R) Core(TM) i7-13790F",
-  "kernel": "7.0.0-44-generic"
+  "git": "git version 2.34.1",
+  "date": "2026-12-02 14:35:40 +0800",
+  "cpu": "Intel(R) Xeon(R) Platinum 8352V CPU @ 2.10GHz",
+  "kernel": "6.8.0-138-generic"
  },
  "repo": {
   "head": "03b41523c576f26ad34085378717a0c1b287470f",
   "describe": "v2.56.1",
   "commits": 82454,
   "merges": 21328,
-  "tags": 1019,
+  "tags": 1,
   "first_commit_date": "2005-04-07",
   "head_date": "2026-10-17"
  },
  "objects": {
   "by_type": {
-   "commit": 86451,
-   "blob": 167645,
-   "tree": 170196,
-   "tag": 1017
+   "commit": 83187,
+   "blob": 163985,
+   "tree": 165824,
+   "tag": 1
   },
-  "total": 425309,
+  "total": 412997,
   "bytes_uncompressed_by_type": {
-   "commit": 62952779,
-   "blob": 5736683301,
-   "tree": 2633584325,
-   "tag": 771807
+   "commit": 61785936,
+   "blob": 5651290030,
+   "tree": 2601538361,
+   "tag": 976
   },
   "bytes_on_disk_by_type": {
-   "commit": 35477930,
-   "blob": 211778745,
-   "tree": 79879144,
-   "tag": 609783
+   "commit": 34732162,
+   "blob": 203366349,
+   "tree": 79097802,
+   "tag": 767
   },
-  "n_delta": 322310,
-  "t_scan": 0.7194638769997255,
+  "n_delta": 315250,
+  "t_scan": 5.0668435271363705,
   "count_objects": {
    "count:": "0",
    "size:": "0",
-   "in-pack:": "425309",
+   "in-pack:": "412997",
    "packs:": "1",
-   "size-pack:": "331694",
+   "size-pack:": "321056",
    "prune-packable:": "0",
    "garbage:": "0",
    "size-garbage:": "0"
   }
  },
  "trees": {
-  "n_trees": 170196,
-  "entries": 60173546,
-  "blob_entries": 57130983,
-  "tree_entries": 3007802,
-  "gitlink_entries": 34761,
-  "unique_blob_targets": 167644,
-  "unique_tree_targets": 84307,
+  "n_trees": 165824,
+  "entries": 59433822,
+  "blob_entries": 56428314,
+  "tree_entries": 2971234,
+  "gitlink_entries": 34274,
+  "unique_blob_targets": 163985,
+  "unique_tree_targets": 83181,
   "empty_trees": 0,
-  "entries_per_tree_median": 330.0,
-  "entries_per_tree_max": 1213,
-  "t_scan": 29.348146129999805
+  "entries_per_tree_median": 334.0,
+  "entries_per_tree_max": 1204,
+  "t_scan": 53.85677828011103
  },
  "head_tree": {
   "root": "bc7f15f9a81ecb12d1add196786608b552f6273d",
@@ -9674,12 +9674,10 @@
   ]
  },
  "fsck": {
-  "seconds": 25.647193119000804,
+  "seconds": 38.22,
   "returncode": 0,
-  "n_lines": 1,
-  "lines": [
-   "warning in tag d6602ec5194c87b0fc87103ca4d67251c76f233a: missingTaggerEntry: invalid format - expected 'tagger' line"
-  ]
+  "n_lines": 0,
+  "lines": []
  },
  "abbrev": {
   "short": "03b41523c5",

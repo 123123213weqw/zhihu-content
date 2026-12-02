@@ -1,9 +1,9 @@
 {
  "env": {
-  "git": "git version 2.43.0",
-  "date": "2026-11-29 16:45:37 +0800",
-  "cpu": "13th Gen Intel(R) Core(TM) i7-13790F",
-  "kernel": "7.0.0-44-generic"
+  "git": "git version 2.34.1",
+  "date": "2026-12-02 14:31:31 +0800",
+  "cpu": "Intel(R) Xeon(R) Platinum 8352V CPU @ 2.10GHz",
+  "kernel": "6.8.0-138-generic"
  },
  "object_graph": {
   "commit": "31733a1f8e340b53418f92c57697c22875d5b092",
@@ -274,7 +274,7 @@
   "tip_tree_old": "75189308c09b7ce83687a96777d4ebd1fe5b34f0",
   "tip_tree_new": "75189308c09b7ce83687a96777d4ebd1fe5b34f0",
   "push_rejected_returncode": 1,
-  "push_rejected_stderr": "To /tmp/git-bench-tiny-213crypv/origin.git\n ! [rejected]        main -> main (non-fast-forward)\nerror: failed to push some refs to '/tmp/git-bench-tiny-213crypv/origin.git'\nhint: Updates were rejected because the tip of your current branch is behind\nhint: its remote counterpart. If you want to integrate the remote changes,\nhint: use 'git pull' before pushing again.\nhint: See the 'Note about fast-forwards' in 'git push --help' for details.",
+  "push_rejected_stderr": "To /tmp/git-bench-tiny-5p8bc93q/origin.git\n ! [rejected]        main -> main (non-fast-forward)\nerror: failed to push some refs to '/tmp/git-bench-tiny-5p8bc93q/origin.git'\nhint: Updates were rejected because the tip of your current branch is behind\nhint: its remote counterpart. Integrate the remote changes (e.g.\nhint: 'git pull ...') before pushing again.\nhint: See the 'Note about fast-forwards' in 'git push --help' for details.",
   "force_push_head_on_origin": true
  },
  "branch_files": {

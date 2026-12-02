@@ -274,8 +274,12 @@ def fig5_real():
     b.set_yscale("log")
     b.set_ylim(1e5, max(un) * 14)
     for x, v, v2 in zip(xs, un, dk):
-        b.text(x - w / 2, v * 1.3, mb_text(v), ha="center", fontsize=8.2)
-        b.text(x + w / 2, v2 * 1.3, mb_text(v2), ha="center", fontsize=8.2)
+        # 标签那一组只有一个对象, 两种数都小得画不出来, 标在图外面反而会跑到标题底下
+        if v >= 1e5:
+            b.text(x - w / 2, v * 1.3, mb_text(v), ha="center", fontsize=8.2)
+        if v2 >= 1e5:
+            b.text(x + w / 2, v2 * 1.3, mb_text(v2), ha="center", fontsize=8.2)
+    b.text(xs[-1], 1.6e5, "标签只有 1 个\n对象, 画不出来", ha="center", va="bottom", fontsize=8.0, color=GRAY)
     b.legend(fontsize=8.4, loc="upper right")
     b.set_title("(b) 全部展开 %.0f MB, 盘上 %.0f MB, %.1f 倍(纵轴是对数)" % (
         o["uncompressed"] / 1e6, o["on_disk"] / 1e6, o["ratio"]), fontsize=10)

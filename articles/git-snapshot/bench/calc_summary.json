@@ -1,28 +1,28 @@
 {
  "env": {
   "real": {
-   "git": "git version 2.43.0",
-   "date": "2026-11-29 16:46:46 +0800",
-   "cpu": "13th Gen Intel(R) Core(TM) i7-13790F",
-   "kernel": "7.0.0-44-generic"
+   "git": "git version 2.34.1",
+   "date": "2026-12-02 14:35:40 +0800",
+   "cpu": "Intel(R) Xeon(R) Platinum 8352V CPU @ 2.10GHz",
+   "kernel": "6.8.0-138-generic"
   },
   "naive": {
-   "git": "git version 2.43.0",
-   "date": "2026-11-29 16:49:12 +0800",
-   "cpu": "13th Gen Intel(R) Core(TM) i7-13790F",
-   "kernel": "7.0.0-44-generic"
+   "git": "git version 2.34.1",
+   "date": "2026-12-02 14:31:40 +0800",
+   "cpu": "Intel(R) Xeon(R) Platinum 8352V CPU @ 2.10GHz",
+   "kernel": "6.8.0-138-generic"
   },
   "status": {
-   "git": "git version 2.43.0",
-   "date": "2026-11-29 16:48:04 +0800",
-   "cpu": "13th Gen Intel(R) Core(TM) i7-13790F",
-   "kernel": "7.0.0-44-generic"
+   "git": "git version 2.34.1",
+   "date": "2026-12-02 14:37:48 +0800",
+   "cpu": "Intel(R) Xeon(R) Platinum 8352V CPU @ 2.10GHz",
+   "kernel": "6.8.0-138-generic"
   },
   "tiny": {
-   "git": "git version 2.43.0",
-   "date": "2026-11-29 16:45:37 +0800",
-   "cpu": "13th Gen Intel(R) Core(TM) i7-13790F",
-   "kernel": "7.0.0-44-generic"
+   "git": "git version 2.34.1",
+   "date": "2026-12-02 14:31:31 +0800",
+   "cpu": "Intel(R) Xeon(R) Platinum 8352V CPU @ 2.10GHz",
+   "kernel": "6.8.0-138-generic"
   }
  },
  "repo": {
@@ -30,7 +30,7 @@
   "describe": "v2.56.1",
   "commits": 82454,
   "merges": 21328,
-  "tags": 1019,
+  "tags": 1,
   "first_commit_date": "2005-04-07",
   "head_date": "2026-10-17"
  },
@@ -202,7 +202,7 @@
    "tip_tree_old": "75189308c09b7ce83687a96777d4ebd1fe5b34f0",
    "tip_tree_new": "75189308c09b7ce83687a96777d4ebd1fe5b34f0",
    "push_rejected_returncode": 1,
-   "push_rejected_stderr": "To /tmp/git-bench-tiny-213crypv/origin.git\n ! [rejected]        main -> main (non-fast-forward)\nerror: failed to push some refs to '/tmp/git-bench-tiny-213crypv/origin.git'\nhint: Updates were rejected because the tip of your current branch is behind\nhint: its remote counterpart. If you want to integrate the remote changes,\nhint: use 'git pull' before pushing again.\nhint: See the 'Note about fast-forwards' in 'git push --help' for details.",
+   "push_rejected_stderr": "To /tmp/git-bench-tiny-5p8bc93q/origin.git\n ! [rejected]        main -> main (non-fast-forward)\nerror: failed to push some refs to '/tmp/git-bench-tiny-5p8bc93q/origin.git'\nhint: Updates were rejected because the tip of your current branch is behind\nhint: its remote counterpart. Integrate the remote changes (e.g.\nhint: 'git pull ...') before pushing again.\nhint: See the 'Note about fast-forwards' in 'git push --help' for details.",
    "force_push_head_on_origin": true,
    "old": [
     "92bea50416ddcf93e8ac133a641c893f33397e5c",
@@ -267,8 +267,8 @@
   "head_bytes": 50165862,
   "n_commits": 100,
   "copy_bytes": 4840479850,
-  "t_copy_each_median": 0.2401173670004937,
-  "t_cp_worktree": 0.14538600999912887,
+  "t_copy_each_median": 1.02419247594662,
+  "t_cp_worktree": 0.45401277486234903,
   "git_objects": 3081,
   "git_by_type": {
    "commit": 517,
@@ -276,23 +276,23 @@
    "blob": 1290
   },
   "git_bytes_uncompressed": 100065322,
-  "git_bytes_on_disk": 5971800,
-  "copy_over_git_on_disk": 810.5562560701966,
+  "git_bytes_on_disk": 5970262,
+  "copy_over_git_on_disk": 810.7650635767743,
   "copy_over_git_uncompressed": 48.37320015819267,
   "commits_in_history": 82454,
-  "git_dir_bytes": 341951692,
+  "git_dir_bytes": 334198732,
   "mean_tree_bytes": 22391111.121666666,
   "copy_all_history": 1846236676425.9033,
-  "copy_all_history_over_git_dir": 5399.115488002625
+  "copy_all_history_over_git_dir": 5524.367687983638
  },
  "find": {
   "tag_a": "v2.56.0",
   "tag_b": "v2.56.1",
-  "files": 4861,
-  "diff_rq_ms": 37.24735600007989,
+  "files": 4862,
+  "diff_rq_ms": 89.94302293285728,
   "diff_rq_lines": 44,
-  "git_diff_ms": 1.6026680004870286,
-  "git_diff_tree_ms": 1.7949409993889276,
+  "git_diff_ms": 3.083377843722701,
+  "git_diff_tree_ms": 2.5160200893878937,
   "git_changed_files": 44,
   "top_level": [
    {
@@ -376,7 +376,7 @@
     "status": "M"
    }
   ],
-  "diff_over_git": 23.24084338662838
+  "diff_over_git": 29.170289043870476
  },
  "chain": {
   "path": "Makefile",
@@ -387,13 +387,13 @@
   "delta_count": 1499,
   "max_delta_bytes": 15503,
   "git_loose_bytes": 29363866,
-  "git_pack_bytes": 1359823,
+  "git_pack_bytes": 1641372,
   "git_pack_objects": 4492,
   "git_pack_blobs": 1496,
-  "git_pack_deltas": 1455,
-  "git_lookup_by_rev_median_us": 29.854500098736025,
-  "git_lookup_by_rev_p90_us": 75.42399907833897,
-  "git_lookup_by_sha_median_us": 20.143001165706664,
+  "git_pack_deltas": 1434,
+  "git_lookup_by_rev_median_us": 45.78346852213144,
+  "git_lookup_by_rev_p90_us": 110.89886538684368,
+  "git_lookup_by_sha_median_us": 31.494651921093464,
   "corrupt_index": 750,
   "chain_lines_wrong_next": 1,
   "chain_lines_wrong_at_end": 0,
@@ -407,56 +407,56 @@
    "error: unable to unpack contents of .git/objects/be/1838953451f78443ab1a97f569428b2001fcfb",
    "error: be1838953451f78443ab1a97f569428b2001fcfb: object corrupt or missing: .git/objects/be/1838953451f78443ab1a97f569428b2001fcfb"
   ],
-  "forward_last_ms": 10.591738000584883,
-  "forward_half_ms": 2.5064049987122416,
-  "backward_first_ms": 10.120879000169225,
-  "backward_half_ms": 7.670413999221637,
+  "forward_last_ms": 14.29382711648941,
+  "forward_half_ms": 3.3063010778278112,
+  "backward_first_ms": 13.701756950467825,
+  "backward_half_ms": 10.427417000755668,
   "full_over_delta": 135.5858217620887,
-  "full_over_pack": 65.25877117830777,
+  "full_over_pack": 54.06475680101769,
   "delta_per_version": 436.62174783188794,
-  "forward_over_git": 354.7786084360968,
-  "backward_over_git": 339.0068152773297
+  "forward_over_git": 312.20498529026617,
+  "backward_over_git": 299.2730213055938
  },
  "objects": {
   "by_type": {
-   "commit": 86451,
-   "blob": 167645,
-   "tree": 170196,
-   "tag": 1017
+   "commit": 83187,
+   "blob": 163985,
+   "tree": 165824,
+   "tag": 1
   },
-  "total": 425309,
-  "n_delta": 322310,
-  "delta_share": 0.7578254868813028,
-  "uncompressed": 8433992212,
-  "on_disk": 327745602,
-  "ratio": 25.733349770472284,
+  "total": 412997,
+  "n_delta": 315250,
+  "delta_share": 0.7633227360005036,
+  "uncompressed": 8314615303,
+  "on_disk": 317197080,
+  "ratio": 26.212773784046185,
   "uncompressed_by_type": {
-   "commit": 62952779,
-   "blob": 5736683301,
-   "tree": 2633584325,
-   "tag": 771807
+   "commit": 61785936,
+   "blob": 5651290030,
+   "tree": 2601538361,
+   "tag": 976
   },
   "on_disk_by_type": {
-   "commit": 35477930,
-   "blob": 211778745,
-   "tree": 79879144,
-   "tag": 609783
+   "commit": 34732162,
+   "blob": 203366349,
+   "tree": 79097802,
+   "tag": 767
   },
-  "pack_bytes": 339654656,
-  "per_commit": 102287.24151648191
+  "pack_bytes": 328761344,
+  "per_commit": 100839.44142188372
  },
  "trees": {
-  "n_trees": 170196,
-  "entries": 60173546,
-  "blob_entries": 57130983,
-  "tree_entries": 3007802,
-  "unique_blobs": 167644,
-  "reuse": 340.78751998282075,
-  "entries_per_tree_median": 330.0,
-  "entries_per_tree_max": 1213,
-  "unique_tree_targets": 84307,
-  "root_trees": 85889,
-  "entries_per_commit": 729.7832245858297
+  "n_trees": 165824,
+  "entries": 59433822,
+  "blob_entries": 56428314,
+  "tree_entries": 2971234,
+  "unique_blobs": 163985,
+  "reuse": 344.1065585266945,
+  "entries_per_tree_median": 334.0,
+  "entries_per_tree_max": 1204,
+  "unique_tree_targets": 83181,
+  "root_trees": 82643,
+  "entries_per_commit": 720.8118708613288
  },
  "head": {
   "root": "bc7f15f9a81ecb12d1add196786608b552f6273d",
@@ -546,12 +546,10 @@
   }
  },
  "fsck": {
-  "seconds": 25.647193119000804,
+  "seconds": 38.22,
   "returncode": 0,
-  "n_lines": 1,
-  "lines": [
-   "warning in tag d6602ec5194c87b0fc87103ca4d67251c76f233a: missingTaggerEntry: invalid format - expected 'tagger' line"
-  ]
+  "n_lines": 0,
+  "lines": []
  },
  "abbrev": {
   "short": "03b41523c5",
@@ -559,26 +557,26 @@
   "core_abbrev": ""
  },
  "collision": {
-  "objects": 425309,
+  "objects": 412997,
   "space": 1461501637330902918203684832716283019655932542976,
-  "prob": 6.188406346993533e-38,
+  "prob": 5.835303384384154e-38,
   "objects_for_1e-6": 1.7096792900020184e+21,
   "objects_for_1e-2": 1.7096792900020184e+23
  },
  "status": {
   "files": 4859,
   "bytes": 50166128,
-  "add_s": 0.6867867709988786,
-  "add_mb_per_s": 73.04469177098042,
+  "add_s": 1.2740728799253702,
+  "add_mb_per_s": 39.374614113863345,
   "objects_written": 4745,
   "dedup_files": 114,
   "object_bytes": 16376263,
-  "commit_s": 0.022043035000024247,
+  "commit_s": 0.0418851631693542,
   "index_entries": 4861,
   "index_bytes": 462760,
   "index_bytes_per_entry": 95.19851882328739,
   "write_tree_equals_head": true,
-  "t_write_tree_ms": 1.9232740014558658,
+  "t_write_tree_ms": 1.7094200011342764,
   "ls_files": [
    "100644 fd4fb56b6d56789369d4824ad10999369127f5c7 0\t.b4-config",
    "100644 8168d8a10b3a9e14f6c019e8ffbe5a71dc307d8b 0\t.b4-cover-template",
@@ -589,16 +587,16 @@
    "100644 blob 8168d8a10b3a9e14f6c019e8ffbe5a71dc307d8b\t.b4-cover-template",
    "100644 blob fef04a38402fee6465a6a4225374d493b47421c0\t.cirrus.yml"
   ],
-  "clean_ms": 5.331763000867795,
-  "one_file_ms": 5.2359429992066,
-  "diff_stat_ms": 2.792109999063541,
-  "touch_s": 0.11648369700014882,
-  "after_touch_ms": 5.326430999048171,
-  "touch_over_clean": 21.847125797074998,
-  "touch_over_clean_ms": 116.48369700014882,
-  "hash_object_s": 0.10113977999935742,
-  "hashlib_s": 0.04318751999926462,
-  "hash_object_mb_per_s": 496.0107684663614,
-  "add_over_hash_object": 6.790471276516937
+  "clean_ms": 9.621809935197234,
+  "one_file_ms": 9.487452916800976,
+  "diff_stat_ms": 5.4759320337325335,
+  "touch_s": 0.2232576380483806,
+  "after_touch_ms": 9.781508008018136,
+  "touch_over_clean": 23.20328914746996,
+  "touch_over_clean_ms": 223.2576380483806,
+  "hash_object_s": 0.18498526816256344,
+  "hashlib_s": 0.07582880300469697,
+  "hash_object_mb_per_s": 271.1914332330193,
+  "add_over_hash_object": 6.88742888869251
  }
 }
