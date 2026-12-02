@@ -1,12 +1,13 @@
 ---
 title: Agentic 负载怎么调度:prefill 和 decode 抢的是什么,chunk 该切多大
 topics: []
-status: draft
-url:
-id:
+status: published
+url: https://zhuanlan.zhihu.com/p/2111429792125998317
+id: 2111429792125998317
 created: 2026-12-02
-published:
+published: 2026-12-02
 tags: [llm-serving, scheduling, vllm, prefill-decode, chunked-prefill, cuda-graph]
+column: c_2108645240148185763
 ---
 
 agent 一多,推理服务的负载就变了。一次对话变成几十次工具调用,每次只输出几十到几百个 token,但系统提示和工具定义一次比一次长。
