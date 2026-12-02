@@ -1,0 +1,142 @@
+{
+ "boundary": [
+  {
+   "hw": "C500 BF16",
+   "ctx": 512,
+   "ridge": 124.8,
+   "b_star": 135,
+   "capacity": 298,
+   "reachable": true,
+   "ai_at_cap": 251.4,
+   "ai_saturation": 1609.3
+  },
+  {
+   "hw": "C500 BF16",
+   "ctx": 4096,
+   "ridge": 124.8,
+   "b_star": 329,
+   "capacity": 37,
+   "reachable": false,
+   "ai_at_cap": 31.3,
+   "ai_saturation": 201.2
+  },
+  {
+   "hw": "C500 BF16",
+   "ctx": 32768,
+   "ridge": 124.8,
+   "b_star": null,
+   "capacity": 4,
+   "reachable": false,
+   "ai_at_cap": 3.5,
+   "ai_saturation": 25.1
+  },
+  {
+   "hw": "H100 FP8",
+   "ctx": 512,
+   "ridge": 590.7,
+   "b_star": 467,
+   "capacity": 1579,
+   "reachable": true,
+   "ai_at_cap": 1066.1,
+   "ai_saturation": 1609.3
+  },
+  {
+   "hw": "H100 FP8",
+   "ctx": 4096,
+   "ridge": 590.7,
+   "b_star": null,
+   "capacity": 197,
+   "reachable": false,
+   "ai_at_cap": 133.2,
+   "ai_saturation": 201.2
+  },
+  {
+   "hw": "H100 FP8",
+   "ctx": 32768,
+   "ridge": 590.7,
+   "b_star": null,
+   "capacity": 24,
+   "reachable": false,
+   "ai_at_cap": 16.5,
+   "ai_saturation": 25.1
+  }
+ ],
+ "prefill_ai": {
+  "C500 BF16": {
+   "128": 128.0,
+   "512": 512.0,
+   "2048": 2043.0,
+   "8192": 8111.0
+  },
+  "H100 FP8": {
+   "128": 256.0,
+   "512": 1023.0,
+   "2048": 4076.0,
+   "8192": 16065.0
+  }
+ },
+ "ridge": {
+  "C500 BF16": 124.8,
+  "H100 FP8": 590.7
+ },
+ "chunk": {
+  "rows": [
+   {
+    "chunk": 64,
+    "steps": 128,
+    "ttft_ms": 1443.8,
+    "tpot_ms": 11.3
+   },
+   {
+    "chunk": 128,
+    "steps": 64,
+    "ttft_ms": 803.8,
+    "tpot_ms": 12.6
+   },
+   {
+    "chunk": 250,
+    "steps": 33,
+    "ttft_ms": 493.8,
+    "tpot_ms": 15.0
+   },
+   {
+    "chunk": 512,
+    "steps": 16,
+    "ttft_ms": 323.8,
+    "tpot_ms": 20.2
+   },
+   {
+    "chunk": 1024,
+    "steps": 8,
+    "ttft_ms": 243.8,
+    "tpot_ms": 30.5
+   },
+   {
+    "chunk": 2048,
+    "steps": 4,
+    "ttft_ms": 203.8,
+    "tpot_ms": 51.0
+   },
+   {
+    "chunk": 4096,
+    "steps": 2,
+    "ttft_ms": 183.8,
+    "tpot_ms": 91.9
+   },
+   {
+    "chunk": 8192,
+    "steps": 1,
+    "ttft_ms": 173.8,
+    "tpot_ms": 173.8
+   }
+  ],
+  "tpot_limit_chunk": 250,
+  "ttft_at_limit": 493.8,
+  "ttft_unlimited": 173.8
+ },
+ "kv_vs_weight": {
+  "kv_gb_32k": 2.15,
+  "weight_gb_bf16": 54.0,
+  "requests_to_match_weights": 25.1
+ }
+}

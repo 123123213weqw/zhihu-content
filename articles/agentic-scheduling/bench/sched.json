@@ -1,0 +1,82 @@
+{
+ "_note": "agentic 调度一文的原始数字。每条写明出处; 推算都在 calc.py 里。取数日期 2026-12-02。",
+ "vllm": {
+  "source": "vLLM V1 文档与源码 (SchedulerConfig, gpu_model_runner), 2026 年 12 月",
+  "max_num_batched_tokens_default": 2048,
+  "chunked_prefill_default": true,
+  "decode_priority": "running 序列先填满预算, 剩下的给 waiting 里的 prefill",
+  "long_prefill_token_threshold": "给长 prompt 的 chunk 上限, 0 表示不设",
+  "cudagraph_mode_default": "FULL_AND_PIECEWISE",
+  "capture_sizes_rule": "[1, 2, 4] + range(8, 256, 8) + range(256, max+1, 16)",
+  "max_cudagraph_capture_size": {
+   "default": 512,
+   "blackwell": 1024
+  }
+ },
+ "deepseek": {
+  "source": "DeepSeek-V3/R1 推理系统概览, 2025-03",
+  "prefill": {
+   "expert_parallel": 32,
+   "data_parallel": 32,
+   "nodes": 4,
+   "routed_experts_per_gpu": 9,
+   "shared_per_gpu": 1
+  },
+  "decode": {
+   "expert_parallel": 144,
+   "data_parallel": 144,
+   "nodes": 18,
+   "routed_experts_per_gpu": 2,
+   "shared_per_gpu": 1
+  },
+  "overlap": [
+   "prefill 双 batch 交错",
+   "decode 的 attention 拆五段流水"
+  ],
+  "balance": [
+   "prefill load balancer",
+   "decode load balancer",
+   "EPLB 搬热专家"
+  ]
+ },
+ "model": {
+  "name": "Qwen3.8-27B",
+  "params": 27000000000.0,
+  "kv_bytes_per_token": 65536,
+  "note": "BF16 权重每参数字节 2; KV 每 token 64 KB (16 层全注意力, 4 个 KV 头, 头维 256, BF16, K 和 V)",
+  "weight_bytes_bf16": 54000000000.0,
+  "weight_bytes_fp8": 27000000000.0
+ },
+ "hardware": {
+  "c500": {
+   "bf16_gemm_tflops": 229.6,
+   "hbm_tbs": 1.84,
+   "source": "本专栏 C500 篇: 实测 BF16 GEMM 229.6 TFLOPS, 带宽 1.84 TB/s",
+   "vram_gb": 64
+  },
+  "h100_fp8": {
+   "tflops": 1979,
+   "hbm_tbs": 3.35,
+   "source": "H100 SXM 公开规格",
+   "vram_gb": 80
+  }
+ },
+ "chunk_model": {
+  "prompt_tokens": 8192,
+  "prefill_us_per_token": 20,
+  "decode_step_ms": 10,
+  "tpot_slo_ms": 15
+ },
+ "refs": {
+  "orca": "Orca: A Distributed Serving System for Transformer-Based Generative Models, OSDI 2022",
+  "sarathi": "Sarathi-Serve: Efficient LLM Inference via Chunked Prefills and Stall-Free Batching, OSDI 2024",
+  "distserve": "DistServe: Disaggregating Prefill and Decoding for Goodput-optimized LLM Serving, OSDI 2024",
+  "mooncake": "Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving, arXiv 2407.00079",
+  "roofline": "Williams, Waterman, Patterson, Roofline, CACM 52(4), 2009"
+ },
+ "contexts": [
+  512,
+  4096,
+  32768
+ ]
+}
