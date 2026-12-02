@@ -1,11 +1,11 @@
 ---
 title: 一次提交里的文件是怎么绑在一起的:从复制整个目录,到内容就是名字
 topics: []
-status: draft
-url:
-id:
+status: published
+url: https://zhuanlan.zhihu.com/p/2111493064850157880
+id: 2111493064850157880
 created: 2026-11-29
-published:
+published: 2026-12-02
 tags: []
 ---
 
