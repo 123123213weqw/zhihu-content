@@ -1,0 +1,83 @@
+2026-11-29 17:00|edbe02b|Gated loops: small-scale study of looped transformers with learned depth gates
+2026-11-29 22:07|818b033|Matched-FLOP retrofit on 1.7B, pretrained baselines, thinking-model test
+2026-11-30 10:53|ac949c1|GSM8K thinking-model results: loop neither raises accuracy nor shortens traces
+2026-11-30 21:22|cfdd45b|Layer scan, sharing cost, code-corpus parity, training pitfalls
+2026-11-30 22:24|bbbcd34|Audit fixes: real two-seed means, checkpoint loading order, held-out bandit
+2026-11-30 23:20|8dfa64d|Re-verification tools and backups
+2026-11-30 23:25|ed598a4|Retract the GSM8K section: the 0.145 was a generation-cap artifact
+2026-12-01 08:02|5b3eb6d|Second pass: three-seed retrofit with paired bootstrap, synthetic re-run
+2026-12-01 08:43|4bc39b0|Thinking-regime pipeline: self-traces, AdamW fine-tune, window control
+2026-12-01 10:35|4203bda|Window placement and the thinking regime
+2026-12-01 11:27|18644a7|Three seeds for the front window; pass-by-pass probe of the loop
+2026-12-01 13:14|6835dc3|Is the loop used? Pass-by-pass probes; front window in the thinking regime
+2026-12-01 13:15|0c28119|Is the loop used? Pass-by-pass probes; front window in the thinking regime
+2026-12-01 14:02|201e40a|Second seed for the equal-steps front-window arm; five looped arms now range 0.790-0.840
+2026-12-01 16:33|45ff7e3|Do layers have different jobs? A layer trades places with its neighbour for free but not with one eight layers away
+2026-12-01 16:34|1ac5bda|Clarify where a repeat stops being cheap; measure the 17:21 window
+2026-12-01 16:36|17a2fa9|Figure: what a layer is worth, and what a second pass costs
+2026-12-01 16:38|57da19b|Add the twin-back control and the matched-width comparison script
+2026-12-01 16:41|fdd6bd3|Direction, not distance: earlier weights run later are as cheap as neighbours
+2026-12-01 16:42|52dbe26|Add the front-but-expensive 5:9 arm and it to the comparison
+2026-12-01 16:51|8109085|Status page: treat relayed runs as live and follow the newest queue
+2026-12-01 19:36|82f33c8|Matched window width: position is worth 0.004-0.007, not 0.027, and the untrained cost does not predict the trained result
+2026-12-01 20:11|418a551|Check whether the scored validation text was in the training data
+2026-12-01 23:30|50dbc9e|Rerun the matched-window arms on a validation file with no training overlap
+2026-12-01 23:40|e5807c9|Clean the training pool instead of the validation file
+2026-12-01 23:48|c41a7c7|Correct why the validation file is kept and the pool cleaned
+2026-12-02 03:12|9db473d|The matched-window arms rerun with a cleaned training pool and 512 scored blocks
+2026-12-02 08:33|0557b0c|Move the window comparison onto math, and make GSM8K evaluation 25 times faster
+2026-12-02 08:58|c95262b|Code tasks with the model's own correct solutions, and a harness checked against the reference solutions
+2026-12-02 09:20|156cc20|Decode once to a generous cap and score at each cap
+2026-12-02 14:37|853d543|Math and code: five arms, two seeds, accuracy on the whole test sets
+2026-12-02 14:46|a180eee|README: math and code sections rewritten from the reruns
+2026-12-02 14:46|7550732|Thinking mode on code at four token caps
+2026-12-02 15:36|adebfec|A loop that is the dense model until training moves a gate, on broad data
+2026-12-02 22:45|e6355e5|Measured training throughput and what the DDP/cap decisions cost
+2026-12-03 00:36|d085bc9|Continued pretraining: the gate opens to 0.015, an input-dependent gate buys nothing, and the seed-0 gain did not replicate on seed 1
+2026-12-03 05:21|08cfe63|The loop's gain reverses with the optimizer: three seeds under AdamW ahead by 0.003, two under Adafactor behind by 0.003
+2026-12-03 06:18|45e7735|Seed 0 under the compiled arithmetic agrees with the eager run; the cost table over eleven checkpoints
+2026-12-03 06:31|22a37b0|The second pass is worth 0.0002 nats: the loop's lead sits in the 28 layers both arms have
+2026-12-03 08:05|b8e0d0a|The rate decides: the loop's lead under AdamW is nothing at 5e-6 and 0.010 at 2e-5
+2026-12-03 09:03|3bdc120|Launchers: the dense arm on the loop's schedule at 2e-5 and 5e-6; a full-strength front loop at equal steps; section 13's dense arm on the loop's schedule
+2026-12-03 09:34|991464e|The loop's lead under AdamW is its schedule: a dense model on the loop's own schedule matches it
+2026-12-03 11:01|4a79211|From scratch on maths: a looped transformer against dense ones with the same parameters
+2026-12-03 12:59|3ccb861|Section 13 retracted: the front loop's lead at equal tokens was its shorter schedule
+2026-12-03 13:08|3c6043f|A loop at full strength on the dense model's own schedule is 0.023 behind it; section 13's figure against the matched arm
+2026-12-03 14:12|d09a3d1|From scratch on maths, a looped model beats the dense model with its parameters
+2026-12-03 14:15|1912218|README: the from-scratch result in the audit table, the next steps and the open question
+2026-12-03 15:27|1b20c2c|From scratch: where the repeat sits matters as much as how many passes it makes
+2026-12-03 16:15|e0ba146|From scratch: on 9,205 perturbed GSM8K test problems the loop is ahead of the dense model with its parameters
+2026-12-03 17:13|9b8d5f1|From scratch: the loop's lead at equal parameters holds at half and at double the rate
+2026-12-03 17:17|77a2819|From scratch: 8 layers three times beat dense-8 by 0.026 and dense-12 by 0.009
+2026-12-03 17:17|e09d0a9|From scratch: the deeper-sharing paragraph, with the seed and the starting gap stated
+2026-12-03 17:17|5b93298|From scratch: the starting gaps on seed 1, measured rather than rounded
+2026-12-03 17:17|d54e924|Files: fig_params.py
+2026-12-03 17:25|2fab525|From scratch: 6 layers four times matches dense-12 at half its parameters
+2026-12-03 17:42|fe7b22d|More tests: GSM-Symbolic, GSM1k and MATH; majority voting; a 360M scale-up; the loss on foreign solution text
+2026-12-03 17:43|702e6d8|From scratch: the loss on foreign solution text, and the 8-layer loop on two seeds
+2026-12-03 17:46|7037119|scratch_compare: bootstrap over clusters (GSM-Symbolic's templates) and subset accuracy; the GSM-Symbolic problems carry their template
+2026-12-03 17:48|c677a52|group_accuracy.py: accuracy by template, by perturbation type and by level, with a sign test across groups
+2026-12-03 17:49|740cd2b|From scratch: results so far, and the figure caption at the seeds each arm has
+2026-12-03 17:49|f315a52|eval_ood.sh and eval_more.sh: a checkpoint directory argument, for the 360M exports
+2026-12-03 17:56|64022ec|scratch_compare: McNemar's test beside the bootstrap on every accuracy contrast (mid-12 against dense-12 on GSM-Plus: 812/564, 788/542, 754/568)
+2026-12-03 17:56|d9d7ff9|From scratch: the McNemar pairs on GSM-Plus
+2026-12-03 18:15|ddf8617|From scratch: a third pass through the middle keeps paying, and at 28 passes the 42.5M model is ahead of dense-24
+2026-12-03 18:15|cf29058|The short version: the three-pass middle against dense-24
+2026-12-03 18:16|9c21f20|From scratch: the foreign-loss range as measured
+2026-12-03 18:24|b14a83d|From scratch: eight samples and a vote on GSM-Plus, both arms better, the loop still ahead but by less
+2026-12-03 18:28|f79b445|README: the GSM-Plus interval as measured
+2026-12-03 18:31|3d45728|From scratch: what each loop is worth in dense parameters, off the finished curve
+2026-12-03 18:36|fd1fdce|Results: the per-problem answers without the generated text
+2026-12-03 18:47|0ea1a21|From scratch: eight samples and a vote change the size of the gaps, not their order
+2026-12-03 18:53|de26fa9|From scratch: the parameter curve with dense-16, and what each loop is worth in dense parameters
+2026-12-03 19:29|0d6d6b2|From scratch: on 5,000 GSM-Symbolic problems a 42.5M loop beats the 84.9M dense model
+2026-12-03 19:30|fd3fe36|From scratch: the equal-compute arm, at 41,000 steps, is already past the loop's final loss
+2026-12-03 19:30|ae05d6e|From scratch: the three-pass middle on two seeds, -0.0094 against the block twice and -0.0057 against dense-24 on held-out solutions; GSM8K agrees on one seed of two
+2026-12-03 19:40|011655d|From scratch: one, two or four layers left unshared at each end
+2026-12-03 19:41|4222584|From scratch: what the same compute buys a dense model, 0.4020 at 45,000 steps
+2026-12-03 19:52|de83de2|From scratch: the equal-compute arm ends at 0.3974, ahead of both the loop and dense-24 at the same 576,000 layer passes
+2026-12-03 19:53|0c1102b|From scratch: the equal-compute dense model is ahead on answers too, 0.508 and 0.273 against the loop's 0.455 and 0.241
+2026-12-03 19:53|06ada55|Launchers for the 360M arms; the four-layer placement run
+2026-12-03 19:55|2483b65|From scratch: GSM-Symbolic on two seeds, the equal-parameter gain holds and the claim against dense-24 does not
+2026-12-03 19:57|e1a88fd|The short version: GSM-Symbolic against dense-24 is level, the two-seed reading; the three-pass number on two seeds
+2026-12-03 20:22|86b2936|The 360M arms in flight, the second scoring wave, and the placement and equal-compute results
