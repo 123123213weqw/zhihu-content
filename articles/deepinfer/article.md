@@ -1,11 +1,12 @@
 ---
 title: 一天 155 万亿 token:拆开 DeepSeek 刚开源的推理引擎
 topics: []
-status: draft
-url:
-id:
+status: published
+url: https://zhuanlan.zhihu.com/p/2111791100952429301
+id: 2111791100952429301
 created: 2026-12-03
-published:
+published: 2026-12-03
+column: c_2108645240148185763
 tags: []
 ---
 
