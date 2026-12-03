@@ -1,0 +1,75 @@
+{
+ "meta": {
+  "collected": "2026-12-03",
+  "note": "全部数字抄自 DeepSeek 官方仓库和文档，不做实测。每条都带出处；派生数由 calc.py 算，不手写。"
+ },
+ "deepinfer": {
+  "repo": "https://github.com/deepseek-ai/DeepInfer",
+  "commit": "68f0edb",
+  "stars": 27380,
+  "license": "Apache-2.0",
+  "tokens_per_day": 155000000000000,
+  "revenue_per_accel_hour_usd": {"ascend_950dt_pc16_ubl128": 17.6, "sm100": 47.5},
+  "source_revenue": "doc/inference_deployment_qa.md#L17"
+ },
+ "parallelism": {
+  "prefill_ep": [2, 8], "prefill_dp": [2, 8],
+  "decode_ep": [64, 128], "decode_dp": [64, 128],
+  "cp_slower_pct": 5,
+  "source": "doc/inference_deployment_qa.md#L47-L67"
+ },
+ "eplb": {
+  "prefill_redundant_start": 4, "prefill_window_steps": 100, "prefill_reassign_steps": 1000,
+  "prefill_moe_lb": [1.074, 1.045],
+  "decode_redundant_start": 1, "decode_window_steps": 1000, "decode_reassign_steps": 10000,
+  "decode_moe_lb": 1.090,
+  "source": "doc/inference_deployment_qa.md#L121-L131"
+ },
+ "kv": {
+  "ttl_hours_agent": 72, "ttl_hours_chatbot": 168,
+  "ttl_3d_chatbot_hit_loss_pct": [0.5, 1.0],
+  "storage_pib": 100,
+  "logical_tb_per_gpu": 14.4,
+  "hit_cap_offset_tokens": 134,
+  "source": "doc/inference_deployment_qa.md#L163-L245"
+ },
+ "swa": {
+  "layers": 20, "tokens_per_seq": 134, "bytes_per_token": 528,
+  "replay_tokens": 128,
+  "exact_recompute_tokens": 2560,
+  "source": "doc/inference_deployment_qa.md#L213-L245"
+ },
+ "dspark": {
+  "rows": [
+   {"conc": 16, "fixed_verified": 5.0, "dyn_verified": 4.44, "fixed_accepted": 3.32, "dyn_accepted": 3.24, "fixed_tps": 4891, "dyn_tps": 4816, "gain_pct": -1.5},
+   {"conc": 32, "fixed_verified": 5.0, "dyn_verified": 3.65, "fixed_accepted": 3.25, "dyn_accepted": 3.17, "fixed_tps": 8964, "dyn_tps": 9111, "gain_pct": 1.6},
+   {"conc": 48, "fixed_verified": 5.0, "dyn_verified": 3.94, "fixed_accepted": 3.3, "dyn_accepted": 3.26, "fixed_tps": 12032, "dyn_tps": 12467, "gain_pct": 3.6},
+   {"conc": 60, "fixed_verified": 5.0, "dyn_verified": 3.58, "fixed_accepted": 3.3, "dyn_accepted": 3.21, "fixed_tps": 13730, "dyn_tps": 14466, "gain_pct": 5.4},
+   {"conc": 72, "fixed_verified": 5.0, "dyn_verified": 3.24, "fixed_accepted": 3.29, "dyn_accepted": 3.12, "fixed_tps": 14962, "dyn_tps": 15961, "gain_pct": 6.7},
+   {"conc": 96, "fixed_verified": 5.0, "dyn_verified": 3.24, "fixed_accepted": 3.3, "dyn_accepted": 3.15, "fixed_tps": 16817, "dyn_tps": 18660, "gain_pct": 11.0}
+  ],
+  "source": "doc/inference_deployment_qa.md#L305-L316"
+ },
+ "fp4": {
+  "main_kv": "per-16, e4m3, 无全局 scale",
+  "indexer_kv": "per-32, ue8m0, MXFP4",
+  "moe_weights": "per-32, ue8m0, MXFP4",
+  "source": "doc/inference_deployment_qa.md#L267-L275"
+ },
+ "ascend": {
+  "flashmla_sep30": {"prefill_tflops": 410, "prefill_peak_pct": 95, "decode_tflops": 360, "decode_peak_pct": 83},
+  "flashmla_nov26": {"prefill_tflops": 425, "prefill_peak_pct": 98.5, "decode_tflops": 372, "decode_peak_pct": 86.1},
+  "source": "https://github.com/deepseek-ai/FlashMLA README News",
+  "releases": [
+   {"repo": "FlashMLA", "date": "2026-11-26", "what": "昇腾融合算子 + head128", "files": 61, "added": 2186, "deleted": 1511},
+   {"repo": "DeepGEMM-Ascend", "date": "2026-11-26", "what": "Public Release 2026/11", "files": 81, "added": 11745, "deleted": 2755},
+   {"repo": "DeepEP-Ascend", "date": "2026-11-27", "what": "V1.1", "files": 108, "added": 8415, "deleted": 1154},
+   {"repo": "DeepInfer", "date": "2026-12-01", "what": "昇腾运行时和算子补齐", "files": 259, "added": 18610, "deleted": 10441}
+  ]
+ },
+ "open_scope": {
+  "open": ["引擎运行时", "算子（FlashMLA/DeepGEMM/DeepEP/DeepSelect/TileKernels）", "EPLB 的贪心算法参考实现", "结构化输出", "投机解码变长验证", "SWA 重放"],
+  "closed": ["KV 缓存系统（3FS 上的 kvcache-store）", "VE/Prefill/Decode 拆分编排", "跨数据并行副本的负载均衡"],
+  "source": "README.md 与 doc/inference_deployment_qa.md#L21"
+ }
+}
