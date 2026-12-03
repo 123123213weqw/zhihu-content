@@ -323,7 +323,7 @@ MILESTONES = [  # 提交,图上的话
     ("45ff7e3", "层按深度分工,\n不按功能"), ("82f33c8", "窗口等宽:\n位置值 0.003–0.007"), ("9db473d", "清洗训练池\n后重跑"),
     ("0557b0c", "GSM8K 评估\n快 25 倍"), ("853d543", "数学与代码:\n五臂两种子"), ("d085bc9", "继续预训练:\n种子 1 没复现"),
     ("08cfe63", "优势随优化器\n翻号"), ("22a37b0", "第二遍值\n0.0002 nats"), ("4a79211", "从零训练:\n同参数对照"),
-    ("3ccb861", "撤回第 13 节:\n是调度"), ("de83de2", "同算力的稠密\n模型领先"), ("86b2936", "最新提交"),
+    ("3ccb861", "撤回第 13 节:\n是调度"), ("de83de2", "同算力的稠密\n模型领先"), ("53999b0", "三遍的结果在\nGSM-Plus 上确认"),
 ]
 
 
@@ -363,7 +363,7 @@ def fig7_timeline():
         ax.plot([x, x], [0, y + (-0.12 if up else 0.12)], color=GRAY, lw=0.8, zorder=2)
         ax.text(x, y + (0.08 if up else -0.08), text, ha="center", va="bottom" if up else "top", fontsize=7.9, color=col, linespacing=1.3)
         ax.text(x, -0.2 if up else 0.2, tlab, ha="center", va="top" if up else "bottom", fontsize=7.4, color=GRAY)
-    ax.set_title("gated-loops 仓库从第一次提交到 86b2936:%d 个提交,%.0f 小时;红色是撤回和没复现的结果(数据:git log)" % (TL["n_commits"], TL["hours"]), fontsize=9.8)
+    ax.set_title("gated-loops 仓库从第一次提交到 53999b0:%d 个提交,%.0f 小时;红色是撤回和没复现的结果(数据:git log)" % (TL["n_commits"], TL["hours"]), fontsize=9.8)
     fig.tight_layout()
     save(fig, "fig7_timeline.png")
 

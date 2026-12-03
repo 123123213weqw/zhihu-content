@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Loop Transformer 实践一篇里引用的每个数,都在这里从 gated-loops 仓库的原始记录重算一遍。
 
-输入是仓库 results/ 下的 jsonl 和 identity/ 下的文本日志(--repo 指到仓库根目录,数字固定在提交 86b2936),
+输入是仓库 results/ 下的 jsonl 和 identity/ 下的文本日志(--repo 指到仓库根目录,数字固定在提交 53999b0),
 输出 bench/calc_summary.json,图和正文都从它读。README 里的数是仓库自带的 scripts/ 算的;这里不调用
 那些脚本,按同样的定义(同一道题或同一个块上逐对相减、配对 bootstrap、种子间取均值和样本标准差)独立
 重算一遍,两边对得上的数才进正文。
@@ -125,8 +125,8 @@ SCRATCH = [  # 名字,标签前缀,种子
     ("loop-8x3", "loop8x3_s", [0, 1]), ("dense-8", "dense8_s", [0, 1]), ("loop-6x4", "loop6x4_s", [0]), ("dense-6", "dense6_s", [0]),
     ("dense-16", "dense16_s", [0]), ("dense-20", "dense20_s", [0]),
     ("mid-1-12x2", "mid1_12_s", [0]), ("mid-4-12x2", "mid4_12_s", [0]),
-    ("dense-12 at 5e-4", "dense12_l5_s", [0, 1]), ("loop-12x2 at 5e-4", "loop12_l5_s", [0, 1]),
-    ("dense-12 at 2e-3", "dense12_l20_s", [0, 1]), ("loop-12x2 at 2e-3", "loop12_l20_s", [0, 1]),
+    ("dense-12 at 5e-4", "dense12_l5_s", [0, 1, 2]), ("loop-12x2 at 5e-4", "loop12_l5_s", [0, 1, 2]),   # README 写三个种子,种子 2 的日志还没入库
+    ("dense-12 at 2e-3", "dense12_l20_s", [0, 1, 2]), ("loop-12x2 at 2e-3", "loop12_l20_s", [0, 1, 2]),
 ]
 BENCH = ["valid", "gsm8k_test", "gsmplus", "gsmsym", "gsm1k"]
 E = os.path.join(R, "math_scratch", "eval")
@@ -242,7 +242,8 @@ for a, b in [("loop-12x2", "dense-12"), ("loop-12x2", "dense-24"), ("dense-12", 
              ("mid-12x3", "mid-12"), ("mid-12x3", "dense-24"), ("dense-12 at 48k steps", "loop-12x2"),
              ("dense-12 at 48k steps", "dense-24"), ("loop-8x3", "dense-8"), ("loop-8x3", "dense-12"),
              ("loop-6x4", "dense-6"), ("loop-6x4", "dense-12"), ("mid-1-12x2", "mid-12"), ("mid-4-12x2", "mid-12"),
-             ("loop-12x2 at 5e-4", "dense-12 at 5e-4"), ("loop-12x2 at 2e-3", "dense-12 at 2e-3")]:
+             ("loop-12x2 at 5e-4", "dense-12 at 5e-4"), ("loop-12x2 at 2e-3", "dense-12 at 2e-3"),
+             ("mid-12x3", "dense-12 at 48k steps"), ("adjacent-12x2", "dense-12"), ("mid-4-12x2", "dense-12"), ("mid-1-12x2", "dense-12")]:
     c = {"loss": loss_contrast(a, b)}
     for bench in ("valid", "gsm8k_test", "gsmplus", "gsmsym", "gsm1k"):
         c[bench] = acc_contrast(a, b, bench)
@@ -647,6 +648,12 @@ for k, c in scratch["contrasts"].items():
         if c[b]:
             show("      " + b, {kk: round(c[b][kk], 4) for kk in ("mean", "sd")} | {"per_seed": [(q["seed"], round(q["diff"], 4), q["only_first"], q["only_second"], round(q["p"], 3)) for q in c[b]["per_seed"]]})
 show("补回比例", scratch["recovered"])
+for k in ("mid-12x3 - dense-24", "mid-12x3 - mid-12", "mid-12x3 - dense-12 at 48k steps", "mid-1-12x2 - mid-12", "mid-4-12x2 - mid-12", "loop-12x2 at 5e-4 - dense-12 at 5e-4"):
+    c = scratch["contrasts"][k]
+    show("  新 " + k, {"loss": (round(c["loss"]["mean"], 4), round(c["loss"]["sd"], 4), c["loss"]["n"]) if c["loss"] else None,
+                     "gsmplus": [(q["seed"], round(q["diff"], 4), q["only_first"], q["only_second"], round(q["p"], 3)) for q in c["gsmplus"]["per_seed"]] if c["gsmplus"] else None,
+                     "gsmsym": [(q["seed"], round(q["diff"], 4), q["only_first"], q["only_second"], round(q["p"], 3)) for q in c["gsmsym"]["per_seed"]] if c["gsmsym"] else None})
+show("各臂 GSM-Plus/GSM-Symbolic 种子 0", {n: (arms[n]["seeds"][0].get("gsmplus", {}).get("acc"), arms[n]["seeds"][0].get("gsmsym", {}).get("acc")) for n in ("dense-24", "mid-12", "loop-12x2", "adjacent-12x2", "mid-12x3", "mid-1-12x2", "mid-4-12x2", "dense-12 at 48k steps", "dense-12")})
 show("相当于多大的稠密模型", {k: (round(v["loss_seed0"], 4), round(v["dense_m"], 1) if v["dense_m"] else None, v["below_dense24"]) for k, v in scratch["equivalent_dense_m"].items()})
 show("机时", {"gpu_hours": round(scratch["gpu_hours"], 1), "runs": scratch["runs_timed"], "one_run": scratch["one_run_hours"]})
 show("合成任务", out["synthetic"])

@@ -1136,7 +1136,9 @@ measured, seed 0: with one layer of its own at each end (layers 1 to 10 run
 twice, 22 passes) the model reads 0.4106; with two (20 passes) 0.4095; with
 four (layers 4 to 7 twice, 16 passes) 0.4177. One layer is not better than
 two and costs two more passes; four repeats too little of the stack, and the
-difference is mostly the four passes it does not make.
+difference is mostly the four passes it does not make. GSM-Plus agrees:
+0.1552 with one layer against 0.1666 with two (637/742 discordant, p = 0.005),
+0.1437 with four, and 0.1515 for the adjacent repeat.
 
 **A third pass through the middle keeps paying, and at three the 42.5M model
 is ahead of dense-24.** mid-12x3 runs layers 2 to 9 three times, 28 passes,
@@ -1146,7 +1148,13 @@ dense-24 (-0.0062, -0.0052), which has twice the parameters and four fewer
 passes. On GSM8K it reads 0.2949 and 0.2782 against dense-24's 0.2707 and
 0.2767: +2.4 points on the first seed (152/120, p = 0.06) and +0.2 on the
 second (150/148, p = 0.95), so the accuracy does not confirm the loss
-difference on one seed of two. So two passes is not an optimum, it is the
+difference on one seed of two. GSM-Plus does, on the one seed scored: 0.1816
+against dense-24's 0.1550 (838/593 discordant, p < 0.001) and mid-12's 0.1666
+(795/657, p < 0.001), the best of every arm on that set. So does
+GSM-Symbolic: 0.1856 against 0.1534 (473/312, p < 0.001) and mid-12's 0.1692
+(455/373, p = 0.005), and level with the equal-compute dense model of the next
+paragraph, 0.1790 (418/385, p = 0.26), at 1.17 times its passes. So two
+passes is not an optimum, it is the
 number every earlier run happened to use: the middle block can be run three
 times and the model gets better at a linear cost in compute. A fourth and
 fifth pass are not measured.
@@ -1171,7 +1179,7 @@ of 1,000 and 1,483 of 2,159, and the rest is too few to resolve anything.
 **What it costs, and what the same compute buys a dense model.** Twice the
 training and decode compute of dense-12 per token, and the same as dense-24.
 The dense-12 model trained on the loop's compute, 48,000 steps — the same
-576,000 layer passes over the same tokens as the other two at 24,000 — ends at
+576,000 layer passes, over twice the tokens — ends at
 **0.3974**, against loop-12x2's 0.4116 and dense-24's 0.4053 on the same
 compute. At equal compute the dense model is ahead of both, by 0.014 on the
 loop and 0.008 on the deeper model: the tokens are worth more than the
@@ -1206,15 +1214,15 @@ agree as often as dense-24's, 2.54 against 2.51 of 8 against dense-12's 2.35.
 **The rate does not change the sign.** The two arms of the equal-parameter
 comparison at half and at double 1e-3, two seeds each (a third is running):
 
-| rate | dense-12 | loop-12x2 | loop - dense | whose best rate |
-|---|---|---|---|---|
-| 5e-4 | 0.4283 | 0.4167 | -0.0116 +- 0.0028 | dense-12's, within 0.0004 of its best |
-| 1e-3 | 0.4279 | 0.4131 | -0.0148 +- 0.0017 | both, within 0.0001 |
-| 2e-3 | 0.4318 | 0.4130 | -0.0188 +- 0.0029 | the loop's, within 0.0000 |
+| rate | seeds | dense-12 | loop-12x2 | loop - dense | whose best rate |
+|---|---|---|---|---|---|
+| 5e-4 | 0, 1, 2 | 0.4265 | 0.4173 | -0.0092 +- 0.0026 | dense-12's, within 0.0004 of its best |
+| 1e-3 | 0, 1, 2 | 0.4279 | 0.4131 | -0.0148 +- 0.0017 | both, within 0.0001 |
+| 2e-3 | 0, 1 | 0.4318 | 0.4130 | -0.0188 +- 0.0029 | the loop's, within 0.0000 |
 
 The dense model is flat from 5e-4 to 1e-3 (+0.0004) and 0.0039 worse at 2e-3;
 the loop is best at 1e-3 and at 2e-3, 0.0042 worse at 5e-4. So each arm is
-read at a rate at or next to its own best, and the loop is ahead by 0.012 there
+read at a rate at or next to its own best, and the loop is ahead by 0.009 there
 and by 0.019 where the rate is too high for the dense model. The sign does not
 reverse: the loop's advantage is largest where the dense model is worst, which
 is the direction section 16 found, but here it never goes below zero.
@@ -1330,11 +1338,11 @@ running. Absolute losses here are not comparable with the column beside them:
 the genre is far from the training corpus, so every arm reads 2.46-2.68 rather
 than 0.41.
 
-**What this does not settle.** A third seed at each of the two other rates,
-and a second seed of the three-pass middle. How many layers to leave unshared:
-one and four at each end are running. Five passes through the middle, a
-bigger model (the 360M-shape arms are running), and whether the lead survives
-a corpus whose solutions are not this formulaic. And it is 71M-113M parameters and 393M tokens of
+**What this does not settle.** A third seed at 2e-3, the one rate still on
+two seeds. Five passes through the middle. Whether the lead survives at twice
+the parameter count: the 360M-shape arms are running. And whether it survives
+a corpus whose solutions are not this formulaic — every set here is GSM8K
+word problems or a variant of them. And it is 71M-113M parameters and 393M tokens of
 GSM8K-style word problems. The direction is the synthetic task's: a shared
 second pass supplies depth that would otherwise cost parameters. How much of
 a doubled stack it supplies at a size where the dense model is not this small

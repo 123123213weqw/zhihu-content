@@ -81,3 +81,11 @@
 2026-12-03 19:55|2483b65|From scratch: GSM-Symbolic on two seeds, the equal-parameter gain holds and the claim against dense-24 does not
 2026-12-03 19:57|e1a88fd|The short version: GSM-Symbolic against dense-24 is level, the two-seed reading; the three-pass number on two seeds
 2026-12-03 20:22|86b2936|The 360M arms in flight, the second scoring wave, and the placement and equal-compute results
+2026-12-03 20:29|49544a7|From scratch: the three-pass middle on GSM-Plus, 0.1816 against dense-24's 0.1550 (838/593, p<0.001) and mid-12's 0.1666; one layer left unshared is worse than two there as well
+2026-12-03 20:30|16b1b47|From scratch: one layer left unshared is worse than two on GSM-Plus as well, 0.1552 against 0.1666 (637/742, p=0.005)
+2026-12-03 20:30|5dcf38d|From scratch: the four-layer placement on GSM-Plus, 0.1437
+2026-12-03 20:57|c52bf23|README: the equal-compute arm reads twice the tokens, not the same ones
+2026-12-03 20:58|836345f|From scratch: the three-pass middle on GSM-Symbolic, 0.1856 against dense-24's 0.1534 (473/312, p<0.001) and level with the equal-compute dense model
+2026-12-03 20:58|21926ec|From scratch: the three-pass numbers on GSM-Plus (0.1816) and GSM-Symbolic (0.1856), whose earlier commit messages announced them before the edit landed
+2026-12-03 21:00|8d785c1|From scratch: the 5e-4 rate pair on three seeds, -0.0092 +- 0.0026
+2026-12-03 21:00|53999b0|From scratch: what is still open, after the placement and 5e-4 seeds closed
