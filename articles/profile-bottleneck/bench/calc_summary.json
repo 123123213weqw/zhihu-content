@@ -1,0 +1,159 @@
+{
+ "operators": [
+  {
+   "name": "Masked MHA",
+   "baseline_ms": 218.1,
+   "optimized_ms": 57.5,
+   "saved_ms": 160.6,
+   "share_before_pct": 42.4,
+   "share_after_pct": 32.7,
+   "speedup": 3.79
+  },
+  {
+   "name": "mHC post + prenorm",
+   "baseline_ms": 124.7,
+   "optimized_ms": 76.0,
+   "saved_ms": 48.7,
+   "share_before_pct": 24.2,
+   "share_after_pct": 43.3,
+   "speedup": 1.64
+  },
+  {
+   "name": "KDA intra-chunk KKT",
+   "baseline_ms": 121.7,
+   "optimized_ms": 27.3,
+   "saved_ms": 94.4,
+   "share_before_pct": 23.7,
+   "share_after_pct": 15.5,
+   "speedup": 4.46
+  },
+  {
+   "name": "Fused RMSNormGated",
+   "baseline_ms": 36.2,
+   "optimized_ms": 4.2,
+   "saved_ms": 32.0,
+   "share_before_pct": 7.0,
+   "share_after_pct": 2.4,
+   "speedup": 8.62
+  },
+  {
+   "name": "solve_tril 64",
+   "baseline_ms": 13.8,
+   "optimized_ms": 10.6,
+   "saved_ms": 3.2,
+   "share_before_pct": 2.7,
+   "share_after_pct": 6.0,
+   "speedup": 1.3
+  }
+ ],
+ "totals": {
+  "baseline_ms": 514.5,
+  "optimized_ms": 175.6,
+  "saved_ms": 338.9,
+  "reduction_pct": 65.9,
+  "speedup": 2.93
+ },
+ "serving": [
+  {
+   "input_tokens": 7680,
+   "baseline_tok_s": null,
+   "prefill_s": 0.862,
+   "prefill_tok_s": 8908,
+   "proxy_s": null,
+   "proxy_tok_s": null,
+   "baseline_s": null,
+   "derived_speedup": null,
+   "saved_ms": null
+  },
+  {
+   "input_tokens": 8192,
+   "baseline_tok_s": 4873,
+   "prefill_s": 1.001,
+   "prefill_tok_s": 8185,
+   "proxy_s": 1.057,
+   "proxy_tok_s": 7751,
+   "baseline_s": 1.681,
+   "optimized_s": 1.001,
+   "derived_speedup": 1.68,
+   "saved_ms": 680.2
+  },
+  {
+   "input_tokens": 15360,
+   "baseline_tok_s": null,
+   "prefill_s": 1.627,
+   "prefill_tok_s": 9444,
+   "proxy_s": 1.704,
+   "proxy_tok_s": 9013,
+   "baseline_s": null,
+   "derived_speedup": null,
+   "saved_ms": null
+  },
+  {
+   "input_tokens": 32768,
+   "baseline_tok_s": 5208,
+   "prefill_s": 3.841,
+   "prefill_tok_s": 8532,
+   "proxy_s": 4.039,
+   "proxy_tok_s": 8114,
+   "baseline_s": 6.292,
+   "optimized_s": 3.841,
+   "derived_speedup": 1.64,
+   "saved_ms": 2451.3
+  },
+  {
+   "input_tokens": 61440,
+   "baseline_tok_s": null,
+   "prefill_s": 7.573,
+   "prefill_tok_s": 8113,
+   "proxy_s": null,
+   "proxy_tok_s": null,
+   "baseline_s": null,
+   "derived_speedup": null,
+   "saved_ms": null
+  }
+ ],
+ "attribution": {
+  "operator_saved_s": 0.339,
+  "e2e_saved_s": 0.68,
+  "operator_share_of_e2e_pct": 49.8,
+  "unattributed_s": 0.341
+ },
+ "amdahl": {
+  "p_pct": 30.6,
+  "s": 2.93,
+  "speedup_if_only_these": 1.25,
+  "measured_e2e_speedup": 1.68
+ },
+ "mask": {
+  "density_pct": 25.0,
+  "theoretical_speedup": 4.0,
+  "measured_speedup": 3.79,
+  "efficiency_pct": 94.8
+ },
+ "bench_iters": {
+  "4.2": {
+   "iters_for_1s": 239,
+   "seconds_for_200_iters": 0.8
+  },
+  "10.6": {
+   "iters_for_1s": 95,
+   "seconds_for_200_iters": 2.1
+  },
+  "27.3": {
+   "iters_for_1s": 37,
+   "seconds_for_200_iters": 5.5
+  },
+  "57.5": {
+   "iters_for_1s": 18,
+   "seconds_for_200_iters": 11.5
+  },
+  "76.0": {
+   "iters_for_1s": 14,
+   "seconds_for_200_iters": 15.2
+  },
+  "218.1": {
+   "iters_for_1s": 5,
+   "seconds_for_200_iters": 43.6
+  }
+ }
+}

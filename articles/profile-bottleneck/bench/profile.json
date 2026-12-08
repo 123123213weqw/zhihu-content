@@ -1,0 +1,126 @@
+{
+ "_note": "profile 一文的原始数字。算子与服务级数字取自 kernvane 的 glm5next-prefill-kernels.json 与 glm5next-production-decode-profile.md; 推算都在 calc.py 里。取数日期 2026-12-08。",
+ "scope": "GLM-5 Next / Sage21, MetaX C550, TP4 Prefill + TP4 Decode",
+ "operators": [
+  {
+   "name": "Masked MHA",
+   "baseline_ms": 218.1,
+   "optimized_ms": 57.5,
+   "layers": 11,
+   "note": "7680x7680 causal; CTK64 + CTA_Q128; D=256; active tile compaction",
+   "parity": "max_out_err=0.0036, max_lse_err=0.0011"
+  },
+  {
+   "name": "mHC post + prenorm",
+   "baseline_ms": 124.7,
+   "optimized_ms": 76.0,
+   "layers": null,
+   "note": "fused post + sqrsum, cached BF16 transposed fn",
+   "parity": "dr=0.0"
+  },
+  {
+   "name": "KDA intra-chunk KKT",
+   "baseline_ms": 121.7,
+   "optimized_ms": 27.3,
+   "layers": null,
+   "note": "10 balanced 16x16 lower-triangular pairs with tl.dot",
+   "parity": "mean_diff=1.2e-5"
+  },
+  {
+   "name": "Fused RMSNormGated",
+   "baseline_ms": 36.2,
+   "optimized_ms": 4.2,
+   "layers": null,
+   "note": "single Triton kernel, 16 rows/CTA at >=65536 rows else 4",
+   "parity": "mean_diff=0.0"
+  },
+  {
+   "name": "solve_tril 64",
+   "baseline_ms": 13.8,
+   "optimized_ms": 10.6,
+   "layers": null,
+   "note": "4 parallel 16x16 diagonal inverses + 6 block matmuls",
+   "parity": "mean_diff=1.18e-5"
+  }
+ ],
+ "serving": [
+  {
+   "input_tokens": 7680,
+   "baseline_tok_s": null,
+   "prefill_s": 0.862,
+   "prefill_tok_s": 8908,
+   "proxy_s": null,
+   "proxy_tok_s": null
+  },
+  {
+   "input_tokens": 8192,
+   "baseline_tok_s": 4873,
+   "prefill_s": 1.001,
+   "prefill_tok_s": 8185,
+   "proxy_s": 1.057,
+   "proxy_tok_s": 7751
+  },
+  {
+   "input_tokens": 15360,
+   "baseline_tok_s": null,
+   "prefill_s": 1.627,
+   "prefill_tok_s": 9444,
+   "proxy_s": 1.704,
+   "proxy_tok_s": 9013
+  },
+  {
+   "input_tokens": 32768,
+   "baseline_tok_s": 5208,
+   "prefill_s": 3.841,
+   "prefill_tok_s": 8532,
+   "proxy_s": 4.039,
+   "proxy_tok_s": 8114
+  },
+  {
+   "input_tokens": 61440,
+   "baseline_tok_s": null,
+   "prefill_s": 7.573,
+   "prefill_tok_s": 8113,
+   "proxy_s": null,
+   "proxy_tok_s": null
+  }
+ ],
+ "decode": {
+  "tpot_median_ms": 8.288,
+  "kpool_c1_decode_change_pct": 4.5,
+  "kpool_c1_e2e_change_pct": -0.09,
+  "kpool_c32_e2e_change_pct": -1.77,
+  "kpool_c32_p95_ttft_change_pct": 2.61
+ },
+ "quality": {
+  "smoke_exact_hashes": "3/3",
+  "varlen_2x4k": true,
+  "needle_35k": true,
+  "needle_54k": true,
+  "h32_768k": {
+   "generic_s": 239.64,
+   "fixed_s": 219.65,
+   "retrieval_hit": false
+  }
+ },
+ "mask": {
+  "topk": 2048,
+  "context": 8192
+ },
+ "microbench": {
+  "warmup": 30,
+  "iters": 200,
+  "candidates": [128, 256, 512],
+  "diff_limit": 1e-3
+ },
+ "refs": {
+  "kernvane_prefill": "docs/developing/model/glm5next-prefill-kernels.md 与 .json",
+  "kernvane_decode": "docs/developing/model/glm5next-production-decode-profile.md",
+  "kpool": "docs/developing/model/kpool-paged-decode-b1.md",
+  "h32": "docs/developing/model/glm5next-h32-long-prefill.md",
+  "msprobe": "docs/developing/msprobe/msprobe_guide.md",
+  "amdahl": "Amdahl, AFIPS 1967",
+  "roofline": "Williams, Waterman, Patterson, CACM 52(4), 2009",
+  "systems_performance": "Gregg, Systems Performance, 2nd ed., 2020"
+ }
+}
