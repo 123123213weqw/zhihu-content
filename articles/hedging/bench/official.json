@@ -1,0 +1,50 @@
+{
+  "_note": "抄来的数,每条带出处。calc.py 只读这里,article.md 里的外部数字以这里为准。",
+  "cffex": {
+    "source": "中金所官网合约表 https://www.cffex.com.cn/cn/hs300.html;上市日期见中金所《金融市场基础设施原则》信息披露(2024-05-31)",
+    "IF": {"name": "沪深300", "multiplier": 300, "launch": "2010-04-16", "min_margin_pct": 8},
+    "IH": {"name": "上证50", "multiplier": 300, "launch": "2015-04-16"},
+    "IC": {"name": "中证500", "multiplier": 200, "launch": "2015-04-16"},
+    "IM": {"name": "中证1000", "multiplier": 200, "launch": "2022-07-22"}
+  },
+  "cffex_2015": {
+    "source": "新华网 2015-09-08《中金所出台新措施抑制股指期货市场过度交易》等",
+    "announced": "2015-09-02",
+    "effective": "2015-09-07",
+    "daily_open_limit_lots": 10,
+    "non_hedge_margin_pct": 40,
+    "hedge_margin_before_pct": 10,
+    "hedge_margin_after_pct": 20
+  },
+  "black1975": {
+    "source": "Fischer Black, Fact and Fantasy in the Use of Options, Financial Analysts Journal 31(4):36-41,61-72,1975。表 1,年标准差 0.30,行权价 40,股价 40 这一行;括号里是对冲比率",
+    "stock_roundtrip_commission_pct": 3,
+    "table1": {
+      "_note": "年标准差 0.30、利率 0.05 那三列,股价 36/40/44 三行;键是股价,值是 {年限: [期权价, 对冲比率]}",
+      "36": {"0.25": [0.92, 0.29], "0.5": [1.89, 0.39], "0.75": [2.72, 0.45]},
+      "40": {"0.25": [2.63, 0.56], "0.5": [3.85, 0.59], "0.75": [4.84, 0.61]},
+      "44": {"0.25": [5.36, 0.79], "0.5": [6.55, 0.75], "0.75": [7.54, 0.74]}
+    }
+  },
+  "cases": {
+    "cao": {
+      "source": "维基百科「中国航油(新加坡)股份有限公司事件」;界面新闻;长江商学院案例",
+      "announce_date": "2004-12-01",
+      "loss_usd_100m": 5.5
+    },
+    "cea": {
+      "source": "新华网《经济参考报》2009-01-13;中国新闻网 2009-07-21;东方航空 2009 年半年报",
+      "year": 2008,
+      "fair_value_loss_cny_100m": 62
+    }
+  },
+  "example": {
+    "_note": "算例的假设值,不是市场数据",
+    "portfolio": 10000000,
+    "beta": 1.3,
+    "index": 3900,
+    "index_moves": [-0.10, -0.05, 0.05, 0.10]
+  },
+  "put_example": {"sigma": 0.20, "r": 0.02, "T": 0.25},
+  "fx_example": {"spot": 7.10, "usd": 1000000, "r_cny": 0.015, "r_usd": 0.045, "months": 3}
+}
