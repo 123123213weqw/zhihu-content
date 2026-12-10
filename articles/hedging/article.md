@@ -1,7 +1,10 @@
 ---
 title: 对冲是怎么做的:11 张合约护住 1000 万,漏掉的 1.3 万从哪来
 topics: []
-status: draft
+status: published
+url: https://zhuanlan.zhihu.com/p/2114372820209775488
+id: 2114372820209775488
+published: 2026-12-10
 tags: [finance, hedging, futures, options, risk-management]
 ---
 
