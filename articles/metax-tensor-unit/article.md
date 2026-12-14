@@ -1,12 +1,13 @@
 ---
 title: 沐曦的张量单元:三类单元怎么分工,568 TOPS 是怎么来的
 topics: []
-status: draft
-url:
-id:
+status: published
+url: https://zhuanlan.zhihu.com/p/2115854472970884215
+id: 2115854472970884215
 created: 2026-12-14
-published:
+published: 2026-12-14
 tags: [gpu, metax, c550, xcore, tensor-unit, mma, mxmaca, registers]
+column: c_2105626406768199400
 ---
 
 一条指令,16 × 16 × 16,4096 次乘加,64 个线程合做。曦云 C550 上,这条 INT8 指令的吞吐读数是 568.4 TOPS。
