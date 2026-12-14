@@ -1,0 +1,25 @@
+mxcc -S --emit-llvm 的输出摘录 (节点 /tmp/wy-tensor-unit/probe.ll, 2026-12-14, --offload-arch=xcore1002)
+源码是同目录的 probe_stages.maca: 一个 kernel 里同时写了标量部分 (下标), 矢量部分 (fmaf), 张量部分 (矩阵内建函数)。
+下面是从 350 行 IR 里 grep 出来的关键行, 原样照抄 (行号是 probe.ll 的行号)。
+
+2:; __CLANG_OFFLOAD_BUNDLE____START__ maca-mxc-metax-macahca--xcore1002
+33:  %0 = tail call ptr addrspace(4) @llvm.mxc.implicitarg.ptr()
+47:  %6 = tail call align 4 dereferenceable(64) ptr addrspace(4) @llvm.mxc.dispatch.ptr()
+95:  tail call void @llvm.mxc.sleep(i32 1)
+182:define protected metaxgpu_kernel void @_Z7k_unitsPKfPfi(ptr addrspace(1) noalias nocapture noundef readonly %x.coerce, ptr addrspace(1) noalias nocapture noundef writeonly %y.coerce, i32 noundef %iters) local_unnamed
+184:  %0 = tail call noundef range(i32 0, 2147483647) i32 @llvm.mxc.block.id.x(), !range !15
+185:  %1 = tail call align 4 dereferenceable(64) ptr addrspace(4) @llvm.mxc.dispatch.ptr()
+190:  %4 = tail call noundef range(i32 0, 1024) i32 @llvm.mxc.thread.id.x(), !range !26
+229:  %8 = tail call contract noundef float @llvm.fma.f32(float %v.063.epil, float %5, float %6), !call_argsrelate !29
+230:  %9 = tail call contract <4 x float> @llvm.mxc.mma.f32.16x16x2bf16(<4 x half> %vecins16, <4 x half> %vecins24, <4 x float> %c.064.epil)
+254:  %10 = tail call contract noundef float @llvm.fma.f32(float %v.063, float %5, float %6), !call_argsrelate !29
+255:  %11 = tail call contract <4 x float> @llvm.mxc.mma.f32.16x16x2bf16(<4 x half> %vecins16, <4 x half> %vecins24, <4 x float> %c.064)
+256:  %12 = tail call contract noundef float @llvm.fma.f32(float %10, float %5, float %6), !call_argsrelate !29
+257:  %13 = tail call contract <4 x float> @llvm.mxc.mma.f32.16x16x2bf16(<4 x half> %vecins16, <4 x half> %vecins24, <4 x float> %11)
+305:attributes #0 = { mustprogress noreturn nounwind "disable-promote-alloca-to-bsm"="true" "disable-promote-alloca-to-vector"="false" "enable-ldg-bsm-opt"="false" "fixed-function-abi"="true" "metaxgpu-bsm-direct-address
+
+读法:
+- 矩阵内建函数 __builtin_mxc_mma_16x16x16bf16 降成 llvm.mxc.mma.f32.16x16x2bf16 (名字里的 K 写的是 2, 为什么不是 16 没有文档)
+- 矢量乘加 fmaf 就是标准的 llvm.fma.f32, 没有专门的内建函数
+- 块号, 线程号, dispatch 指针各是一条 llvm.mxc.* 内建函数; IR 里分不出哪些走标量单元, 那是驱动加载时后端 metaxgpu 才决定的
+- 循环被编译器展开 4 路, 乘加和矩阵指令交替排列 (229-269 行是一个展开体)

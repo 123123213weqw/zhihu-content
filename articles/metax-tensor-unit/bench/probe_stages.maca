@@ -1,0 +1,25 @@
+// Toolchain probe: what does the compiler emit for the three unit classes?
+#include <maca.h>
+#include <maca_fp16.h>
+#include <stdio.h>
+
+typedef float __attribute__((ext_vector_type(4))) v4f32;
+typedef _Float16 __attribute__((ext_vector_type(4))) v4f16;
+
+__global__ void k_units(const float* __restrict__ x, float* __restrict__ y, int iters) {
+    // scalar part: uniform across the wave (address and loop bound)
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+    // vector part: per-lane arithmetic
+    float a = x[i], b = x[i + 1];
+    float v = a * b + 1.0f;
+    // tensor part: one 16x16x16 BF16 MMA per thread
+    v4f32 c = {0.f, 0.f, 0.f, 0.f};
+    v4f16 ha, hb;
+    ha[0] = a; ha[1] = a; ha[2] = a; ha[3] = a;
+    hb[0] = b; hb[1] = b; hb[2] = b; hb[3] = b;
+    for (int k = 0; k < iters; ++k) {
+        v = fmaf(v, a, b);
+        c = __builtin_mxc_mma_16x16x16bf16(ha, hb, c);
+    }
+    y[i] = v + c[0] + c[1] + c[2] + c[3];
+}

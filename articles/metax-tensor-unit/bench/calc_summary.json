@@ -1,0 +1,389 @@
+{
+  "device": {
+    "c550": {
+      "chip": "XCORE1002",
+      "aps": 104,
+      "peus_per_ap": 4,
+      "wave": 64,
+      "max_waves_per_ap": 32,
+      "max_workitems_per_ap": 2048,
+      "workgroup_max": 1024,
+      "lds_kb": 64,
+      "l1_kb": 32,
+      "l2_kb": 8192,
+      "max_clock_mhz": 1600,
+      "fast_f16": true,
+      "dpcs": 8,
+      "chip_id": "0x4000",
+      "cacheline_b": 128
+    },
+    "n260": {
+      "chip": "XCORE1020",
+      "aps": 56,
+      "peus_per_ap": 4,
+      "wave": 64,
+      "max_waves_per_ap": 32,
+      "max_workitems_per_ap": 2048,
+      "workgroup_max": 1024,
+      "lds_kb": 64,
+      "l1_kb": 32,
+      "l2_kb": 8192,
+      "max_clock_mhz": 1600,
+      "fast_f16": false
+    },
+    "same_keys": [
+      "l1_kb",
+      "l2_kb",
+      "lds_kb",
+      "max_clock_mhz",
+      "max_waves_per_ap",
+      "max_workitems_per_ap",
+      "peus_per_ap",
+      "wave",
+      "workgroup_max"
+    ],
+    "diff_keys": {
+      "chip": {
+        "c550": "XCORE1002",
+        "n260": "XCORE1020"
+      },
+      "aps": {
+        "c550": 104,
+        "n260": 56
+      },
+      "fast_f16": {
+        "c550": true,
+        "n260": false
+      }
+    },
+    "aps_ratio": 1.857,
+    "threads_per_ap": 2048,
+    "waves_per_peu": 8,
+    "threads_per_peu": 512,
+    "aps_per_dpc": 13.0
+  },
+  "instruction": {
+    "shape": "16x16x16",
+    "macs": 4096,
+    "ops": 8192,
+    "macs_per_thread": 64,
+    "accumulators_per_thread": 4,
+    "accumulators_total": 256,
+    "accumulators_cover": "16x16=256",
+    "a_elems_total": 256,
+    "b_elems_total": 256,
+    "nvidia_ampere_m16n8k16_macs": 2048,
+    "nvidia_macs_per_thread": 64,
+    "threads_per_instruction_c550": 64,
+    "threads_per_instruction_nvidia": 32
+  },
+  "peak": {
+    "assumptions": {
+      "bf16_mac_per_cycle_per_ap": 1024,
+      "int8_mac_per_cycle_per_ap": 2048,
+      "vector_lanes_per_ap": 64
+    },
+    "mac_per_s_per_ap": {
+      "bf16_tflops": "1.3462e+12",
+      "tf32_tflops": "6.7308e+11",
+      "int8_tops": "2.6923e+12",
+      "fp32_vector_tflops": "8.6538e+10",
+      "fp32_matrix_tflops": "1.7308e+11"
+    },
+    "ghz_implied": {
+      "bf16": 1.315,
+      "tf32": 1.315,
+      "int8": 1.315,
+      "fp32_vector": 1.352
+    },
+    "mac_per_cycle_at_bf16_clock": {
+      "bf16_tflops": 1024.0,
+      "tf32_tflops": 512.0,
+      "int8_tops": 2048.0,
+      "fp32_vector_tflops": 65.8,
+      "fp32_matrix_tflops": 131.7
+    },
+    "min_mac_per_cycle_at_1600mhz": {
+      "bf16_tflops": {
+        "raw": 841.3,
+        "pow2": 1024
+      },
+      "tf32_tflops": {
+        "raw": 420.7,
+        "pow2": 512
+      },
+      "int8_tops": {
+        "raw": 1682.7,
+        "pow2": 2048
+      },
+      "fp32_vector_tflops": {
+        "raw": 54.1,
+        "pow2": 64
+      },
+      "fp32_matrix_tflops": {
+        "raw": 108.2,
+        "pow2": 128
+      }
+    },
+    "card_set_ghz": {
+      "fp32": 1.127,
+      "fp16": 1.127
+    },
+    "tensor_over_vector": {
+      "bf16": 15.6,
+      "int8": 31.1
+    },
+    "int8_over_bf16": 2.0,
+    "bf16_over_tf32": 2.0,
+    "bf16_over_fp32_matrix": 7.78,
+    "cycles_per_instruction_assumed": {
+      "bf16": 4.0,
+      "int8": 2.0,
+      "fp32_matrix_16x16x4": 4.0
+    }
+  },
+  "user_figure_568": {
+    "value_tops": 568.4,
+    "status": "出处待补: 没找到脚本和原始输出",
+    "over_spec_560": 1.015,
+    "mac_per_s_per_ap": "2.7327e+12",
+    "ghz_if_2048_mac_per_cycle": 1.334,
+    "ghz_if_1024_mac_per_cycle": 2.669,
+    "exceeds_max_clock_if_1024": true,
+    "min_mac_per_cycle_at_1600mhz": 1707.9,
+    "bf16_tflops_at_same_clock": 284.2,
+    "fp32_vector_tflops_at_same_clock": 17.76,
+    "cycles_per_instruction_if_2048": 2.0,
+    "instructions_per_s_per_ap": "6.6716e+08"
+  },
+  "a100": {
+    "bf16_tflops": 311.9,
+    "c550_over_a100": {
+      "bf16": 0.897,
+      "int8": 0.897
+    },
+    "tensor_cores_per_sm": 4,
+    "peus_per_ap": 4
+  },
+  "register_file": {
+    "regs_per_ap_third_party": 131072,
+    "regs_per_thread_at_full_occupancy": 64,
+    "regs_per_peu_if_split_evenly": 32768,
+    "comment_check": {
+      "4_waves_x_64_threads_x_128_regs": 32768,
+      "fits_one_peu": true,
+      "smem_4_waves_x_16kb": 64,
+      "smem_per_ap_kb": 64
+    },
+    "8_waves_per_peu_x_64_threads_x_64_regs": 32768
+  },
+  "breakdown_568": {
+    "tops_per_ap": 5.465,
+    "mac_per_s_per_ap": "2.7327e+12",
+    "mac_per_s_per_peu": "6.8317e+11",
+    "mac_per_s_per_thread_slot": "1.3343e+09",
+    "instr_per_s_per_ap": "6.6716e+08",
+    "ghz_at_2048_mac_per_cycle": 1.3343,
+    "cycles_per_instruction_int8": 2.0,
+    "instr_per_cycle_per_ap": 0.5,
+    "three_sets": {
+      "pcie_card": {
+        "bf16": 240,
+        "int8": 480,
+        "fp32_vector": 15,
+        "ghz": 1.127
+      },
+      "oam_module": {
+        "bf16": 280,
+        "int8": 560,
+        "fp32_vector": 18,
+        "ghz": 1.315
+      },
+      "reading": {
+        "bf16_same_clock": 284.2,
+        "int8": 568.4,
+        "fp32_vector_same_clock": 17.76,
+        "ghz": 1.334
+      }
+    },
+    "bf16_same_clock_over_spec": 1.015,
+    "fp32_same_clock_over_spec": 0.9868,
+    "clock_headroom_to_1600mhz": 1.199,
+    "int8_tops_at_1600mhz_if_2048": 681.6
+  },
+  "ladder": {
+    "clock_ghz": 1.315,
+    "mac_per_cycle_per_ap": {
+      "bf16_tflops": 1024,
+      "tf32_tflops": 512,
+      "int8_tops": 2048,
+      "fp32_vector_tflops": 66,
+      "fp32_matrix_tflops": 132
+    },
+    "mac_per_cycle_per_peu_if_split": {
+      "bf16_tflops": 256,
+      "tf32_tflops": 128,
+      "int8_tops": 512,
+      "fp32_vector_tflops": 16,
+      "fp32_matrix_tflops": 33
+    },
+    "cycles_per_instruction": {
+      "int8": 2.0,
+      "bf16": 4.0,
+      "tf32": 4.0,
+      "fp32_matrix": 7.78
+    },
+    "peak_ratio_over_fp32_vector": {
+      "bf16_tflops": 15.6,
+      "tf32_tflops": 7.8,
+      "int8_tops": 31.1,
+      "fp32_vector_tflops": 1.0,
+      "fp32_matrix_tflops": 2.0
+    }
+  },
+  "when_it_matters": {
+    "weights_bytes_int8_27b": 27000000000.0,
+    "read_bw_bps_third_party": 1654000000000.0,
+    "t_read_ms": 16.32,
+    "t_compute_ms_m1": 0.095,
+    "util_m1": 0.0058,
+    "ridge_int8_flop_per_byte": 343.7,
+    "ridge_bf16_flop_per_byte": 169.3,
+    "m_saturation_int8": 172,
+    "m_saturation_bf16": 170,
+    "util_by_m": {
+      "1": {
+        "int8": 0.006,
+        "bf16": 0.006
+      },
+      "8": {
+        "int8": 0.047,
+        "bf16": 0.047
+      },
+      "32": {
+        "int8": 0.186,
+        "bf16": 0.189
+      },
+      "64": {
+        "int8": 0.372,
+        "bf16": 0.378
+      },
+      "128": {
+        "int8": 0.745,
+        "bf16": 0.756
+      },
+      "256": {
+        "int8": 1.0,
+        "bf16": 1.0
+      },
+      "512": {
+        "int8": 1.0,
+        "bf16": 1.0
+      },
+      "2048": {
+        "int8": 1.0,
+        "bf16": 1.0
+      }
+    },
+    "tok_s_upper_bound_m1_int8": 61.3,
+    "one_4096_gemm_ms": {
+      "int8": 0.242,
+      "bf16": 0.491
+    }
+  },
+  "occupancy": {
+    "by_regs": {
+      "16": {
+        "waves": 32,
+        "occupancy": 1.0
+      },
+      "32": {
+        "waves": 32,
+        "occupancy": 1.0
+      },
+      "48": {
+        "waves": 32,
+        "occupancy": 1.0
+      },
+      "64": {
+        "waves": 32,
+        "occupancy": 1.0
+      },
+      "96": {
+        "waves": 21,
+        "occupancy": 0.656
+      },
+      "128": {
+        "waves": 16,
+        "occupancy": 0.5
+      },
+      "192": {
+        "waves": 10,
+        "occupancy": 0.312
+      },
+      "256": {
+        "waves": 8,
+        "occupancy": 0.25
+      },
+      "512": {
+        "waves": 4,
+        "occupancy": 0.125
+      },
+      "1024": {
+        "waves": 2,
+        "occupancy": 0.062
+      }
+    },
+    "add_example": {
+      "mtregs": 6,
+      "waves_if_register_limited": 341,
+      "cap": 32
+    }
+  },
+  "fragment_budget": {
+    "formula": "R = 4*(r/16)*(c/16) + p*(r/16) + p*(c/16), p = 2 for BF16, 1 for INT8",
+    "rows": [
+      {
+        "block": "32x32",
+        "bf16_regs": 24,
+        "bf16_waves_per_ap": 32,
+        "int8_regs": 20,
+        "int8_waves_per_ap": 32
+      },
+      {
+        "block": "64x64",
+        "bf16_regs": 80,
+        "bf16_waves_per_ap": 25,
+        "int8_regs": 72,
+        "int8_waves_per_ap": 28
+      },
+      {
+        "block": "128x64",
+        "bf16_regs": 152,
+        "bf16_waves_per_ap": 13,
+        "int8_regs": 140,
+        "int8_waves_per_ap": 14
+      },
+      {
+        "block": "128x128",
+        "bf16_regs": 288,
+        "bf16_waves_per_ap": 7,
+        "int8_regs": 272,
+        "int8_waves_per_ap": 7
+      }
+    ]
+  },
+  "per_thread_slot": {
+    "slots_per_ap": 2048,
+    "vector_lanes_per_ap": 64,
+    "mac_per_cycle_per_slot": {
+      "bf16_tflops": 0.5,
+      "tf32_tflops": 0.25,
+      "int8_tops": 1.0,
+      "fp32_vector_tflops": 0.0321,
+      "fp32_matrix_tflops": 0.0643
+    },
+    "vector_share": "1/32",
+    "ratio_int8_over_vector": 31.1
+  }
+}

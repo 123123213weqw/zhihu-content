@@ -1,0 +1,70 @@
+MetaX C550 真卡上的 macainfo, GPU agent 块 (8 张卡的输出一样, 这里留第一张)
+读数时间: 2026-12-14 11:20 (CST); 节点: dev-92b4c846-0; MACA 3.10.1.11, 驱动 3.4.24, mx-smi 3.100.0
+只读查询, 没有在卡上跑任何 kernel。完整的 2036 行输出留在节点 /tmp/wy-tensor-unit/macainfo.txt
+
+***********
+Agent 9
+***********
+  Name:					XCORE1002
+  Uuid:					ff7e86d7-c6a0-9104-b9f2-3a81fae0fb2c
+  Market Name:				MetaX C550
+  Vendor Name:				METAX
+  Feature:				KERNEL_DISPATCH
+  Profile:				BASE_PROFILE
+  Float Round Mode:			NEAR
+  Max Queue Number:			12(0xc)
+  Queue Min Size:			1000
+  Queue Max Size:			20000
+  Queue Type:				MULTI
+  Node:					8
+  Device Type:				GPU
+  Cache Info:				
+    L1:					32 KB
+    L2:					8192 KB
+  Chip ID:				16384(0x4000)
+  Cacheline Size:			128(0x80)
+  Max Clock Freq(MHz):			1600
+  BDFID:				768
+  Internal Node ID:			8
+  Accelerator Processors:		104
+  PEUs per AP:				4
+  Data Processor Clustes(DPCs):		8
+  DPC Arrays per DPC.:			1
+  Watch Pointers on Address Ranges:	4
+  Fast Float16 Operation:		TRUE
+  Wavefront Size:			64(0x40)
+  Workgroup Max Size:			1024(0x400)
+  Workgroup Max Size per Dimension:
+    x					1024(0x400)
+    y					1024(0x400)
+    z					1024(0x400)
+  Max Waves Per AP:			32(0x20)
+  Max Work-items Per AP:		2048(0x800)
+  Grid Max Size:			4294967295(0xffffffff)
+  Grid Max Size per Dimension:
+    x					4294967295(0xffffffff)
+    y					4294967295(0xffffffff)
+    z					4294967295(0xffffffff)
+  Max fbarriers/Workgroups:		32
+  Pool Info:
+    (Pool 1 到 Pool 15 都是 GLOBAL 段, Size 0; Pool 16 是 PRIVATE, Size 0; 略)
+    Pool 17
+      Segment:				GROUP
+      Flags:				
+      Size:				64(0x40) KB
+      Allocatable:			FALSE
+      Alloc Granule:			0 KB
+      Alloc Alignment:			0 KB
+      Accessible by all:		FALSE
+  ISA Info:
+    ISA 1
+      Name:				METAX-MXC-MXMACA--XCORE1002
+      Machine Models:			LARGE
+      Profiles:				BASE
+      Fast Float16 Operation:		TRUE
+      Wavefront Size:			64(0x40)
+      Workgroup Max Size:		1024(0x400)
+      Grid Max Size:			18446744073709551615(0xffffffffffffffff)
+      Max fbarriers/Workgroups:		32
+
+mx-smi 同一时刻的读数: 8 张 MetaX C550, 每张 65536 MiB, 功耗上限 450 W, 空闲时约 90 W / 32 C
